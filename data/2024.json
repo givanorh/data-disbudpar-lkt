@@ -1,0 +1,15 @@
+{
+  "tahun": 2024,
+  "status": "belum diisi",
+  "posisi_data": null,
+  "instansi": "Dinas Kebudayaan dan Pariwisata Kabupaten Langkat",
+  "catatan_pengisian": "Isi mengikuti skema data/2026.json (lihat docs/SKEMA-DATA.md). Bahan awal tersedia di data/bahan-awal-2023-2025.json. Ubah status menjadi 'terisi' setelah angka diverifikasi, lalu jalankan scripts/validasi.py.",
+  "iku": [],
+  "kinerja_bidang": [],
+  "anggaran": {},
+  "rencana_aksi_kegiatan": [],
+  "tindak_lanjut_lhe": {},
+  "kendala_dan_strategi": [],
+  "prestasi": [],
+  "catatan_metodologi": {}
+}

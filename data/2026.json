@@ -1,0 +1,271 @@
+{
+  "tahun": 2026,
+  "status": "terisi",
+  "posisi_data": "Triwulan III (bahan paparan evaluasi SAKIP tanggal 16 November 2026)",
+  "instansi": "Dinas Kebudayaan dan Pariwisata Kabupaten Langkat",
+  "dasar_perencanaan": {
+    "rpjmd": "RPJMD Kabupaten Langkat 2025-2029",
+    "renstra": "Renstra Dinas Kebudayaan dan Pariwisata 2025-2029",
+    "sasaran_rpjmd": "Meningkatnya Nilai Tambah Pariwisata dan Ekonomi Kreatif dan Meningkatnya Berkebudayaan Maju",
+    "tujuan_dinas": [
+      "Meningkatnya Nilai Tambah Pariwisata dan Ekonomi Kreatif",
+      "Meningkatnya Berkebudayaan Maju"
+    ],
+    "perjanjian_kinerja": "Perjanjian Kinerja Kepala Dinas dengan Bupati Langkat, Januari 2026 (versi perbaikan pasca RPJMD 2025-2029)"
+  },
+  "iku": [
+    {
+      "id": "kunjungan",
+      "sasaran": "Meningkatkan Kunjungan Pariwisata Langkat",
+      "indikator": "Persentase Pertumbuhan Kunjungan Wisatawan",
+      "satuan": "persen",
+      "formula_pk": "Persentase realisasi tahun N-1 ditambah persentase target tahun N (31,7% + 2,2%)",
+      "target_pk": 33.9,
+      "target_renstra": 2.2,
+      "baseline": {"tahun": 2025, "realisasi_pct": 31.7, "jumlah_kunjungan": 274671, "wisnus": 253203, "wisman": 21468},
+      "kunjungan_2024": 208400,
+      "triwulan": [
+        {"tw": 1, "kunjungan": 54010, "pertumbuhan_pct": 1.05},
+        {"tw": 2, "kunjungan": 95869, "pertumbuhan_pct": 6.87},
+        {"tw": 3, "kunjungan": 66422, "pertumbuhan_pct": -12.7},
+        {"tw": 4, "kunjungan": null, "pertumbuhan_pct": null}
+      ],
+      "kumulatif_tw1_tw3": 216301,
+      "analisis_kebutuhan_tw4": {
+        "skenario_renstra_2_2_pct": {"target_jumlah": 280714, "kebutuhan_tw4": 64413},
+        "skenario_pk_33_9_pct": {"target_jumlah": 367784, "kebutuhan_tw4": 151483}
+      },
+      "penanggung_jawab": ["Bidang Destinasi, Sumber Daya dan Kelembagaan", "Bidang Pemasaran, Acara dan Industri Ekonomi Kreatif"],
+      "sumber": ["Dialog Kinerja 2026/BAHAN PAPARAN EVALUASI SAKIP 2026 - TW 3 - Revisi.pptx", "Link Bukti Dukung Paparan/LAKIP Disbudpar 2025.docx", "SK Indikator Kinerja Utama Kadis/Baru_SK Penetapan IKU Kadis Disbudpar 2025-2029.docx"],
+      "catatan": ["M1", "M2"]
+    },
+    {
+      "id": "cagar_budaya",
+      "sasaran": "Melestarikan Warisan Budaya Kabupaten Langkat",
+      "indikator": "Persentase Peningkatan Cagar Budaya yang Ditetapkan",
+      "satuan": "persen",
+      "basis_pembagi": "133 Objek Diduga Cagar Budaya",
+      "target_pk": 22.22,
+      "target_objek": 30,
+      "target_renstra": 22.22,
+      "baseline": {"tahun": 2025, "realisasi_pct": 18.79, "objek": 25},
+      "triwulan": [
+        {"tw": 1, "objek_kumulatif": 25, "pct": 18.79, "penetapan_baru": 0},
+        {"tw": 2, "objek_kumulatif": 25, "pct": 18.79, "penetapan_baru": 0},
+        {"tw": 3, "objek_kumulatif": 25, "pct": 18.79, "penetapan_baru": 0},
+        {"tw": 4, "objek_kumulatif": null, "pct": null, "penetapan_baru": null}
+      ],
+      "rencana_tw4": "Penetapan 5 calon cagar budaya melalui sidang Tim Ahli Cagar Budaya dan Surat Keputusan",
+      "kegiatan_pendukung": "Revitalisasi atau perbaikan ringan 4 objek cagar budaya pada Triwulan II",
+      "penanggung_jawab": ["Bidang Kebudayaan"],
+      "sumber": ["Dialog Kinerja 2026/BAHAN PAPARAN EVALUASI SAKIP 2026 - TW 3 - Revisi.pptx", "MONEV/Monev Disbudpar 2026.xlsx"],
+      "catatan": ["M3"]
+    },
+    {
+      "id": "opk",
+      "sasaran": "Melestarikan Warisan Budaya Kabupaten Langkat",
+      "indikator": "Persentase Peningkatan Objek Pemajuan Kebudayaan yang Dilestarikan",
+      "satuan": "persen",
+      "basis_pembagi": "473 Objek Pemajuan Kebudayaan dalam Pokok Pikiran Kebudayaan Daerah Kabupaten Langkat",
+      "target_pk": 24,
+      "target_objek": 113,
+      "target_renstra": 8.5,
+      "baseline": {"tahun": 2025, "realisasi_pct": 9.93, "objek": 47},
+      "triwulan": [
+        {"tw": 1, "objek_kumulatif": 3, "pct": 0.63},
+        {"tw": 2, "objek_kumulatif": 6, "pct": 1.26},
+        {"tw": 3, "objek_kumulatif": 8, "pct": 1.68},
+        {"tw": 4, "objek_kumulatif": null, "pct": null}
+      ],
+      "objek_terealisasi": [
+        "Tradisi lisan berpantun pada acara formal",
+        "Penampilan kesenian tari persembahan pada acara formal",
+        "Tradisi Suluh Maryam di Desa Hinai Kanan",
+        "Penampilan kesenian pada acara di Pengadilan Negeri Langkat",
+        "Penampilan kesenian pada HUT Bhayangkara",
+        "Penampilan kesenian pada Gelar Melayu Serumpun 2026",
+        "Lomba puisi karya T. Amir Hamzah",
+        "Lomba cerita rakyat berbahasa Melayu"
+      ],
+      "penanggung_jawab": ["Bidang Kebudayaan"],
+      "sumber": ["Dialog Kinerja 2026/BAHAN PAPARAN EVALUASI SAKIP 2026 - TW 3 - Revisi.pptx", "MONEV/Monev Disbudpar 2026.xlsx"],
+      "catatan": ["M4"]
+    },
+    {
+      "id": "akip",
+      "sasaran": "Meningkatnya Akuntabilitas Kinerja Perangkat Daerah",
+      "indikator": "Nilai Evaluasi Implementasi AKIP",
+      "satuan": "skor dan predikat",
+      "target_pk": "BB (70-79,99)",
+      "target_renstra_skor": 72,
+      "realisasi": {"skor": 70.30, "predikat": "BB", "tanggal_lhe": "2026-07-22", "penilai": "Inspektorat Kabupaten Langkat"},
+      "komponen": [
+        {"komponen": "Perencanaan Kinerja", "bobot": 30, "nilai_2025": 22.20, "nilai_2026": 22.20},
+        {"komponen": "Pengukuran Kinerja", "bobot": 30, "nilai_2025": 24.60, "nilai_2026": 24.60},
+        {"komponen": "Pelaporan Kinerja", "bobot": 15, "nilai_2025": 10.50, "nilai_2026": 10.50},
+        {"komponen": "Evaluasi Akuntabilitas Kinerja Internal", "bobot": 25, "nilai_2025": 13.00, "nilai_2026": 13.00}
+      ],
+      "riwayat_skor": [{"tahun": 2024, "skor": 70.06, "predikat": "BB"}, {"tahun": 2025, "skor": 70.30, "predikat": "BB"}],
+      "penanggung_jawab": ["Sekretariat"],
+      "sumber": ["Dialog Kinerja 2026/BAHAN PAPARAN EVALUASI SAKIP 2026 - TW 3 - Revisi.pptx", "E SAKIP KAB. LANGKAT/BUKTI DUKUNG 2026/TRIWULAN 3/SEKRETARIAT/Nilai Evaluasi AKIP/LHE AKIP 2026.pdf"],
+      "catatan": ["M5"]
+    }
+  ],
+  "kinerja_bidang": [
+    {
+      "bidang": "Bidang Destinasi, Sumber Daya dan Kelembagaan",
+      "indikator": [
+        {"sasaran": "Meningkatnya Pengelolaan Destinasi Pariwisata sesuai Standar Sapta Pesona", "indikator": "Persentase Destinasi Pariwisata yang Sesuai Standar Sapta Pesona", "target": "1,14% (1 destinasi)", "tw1": null, "tw2": null, "tw3": null, "keterangan": "Dijadwalkan pada Triwulan IV"},
+        {"sasaran": "Meningkatnya Kualitas SDM Tenaga Pariwisata", "indikator": "Persentase Tenaga Kerja Pariwisata yang Terlatih", "target": "11,4% (140 orang)", "tw1": null, "tw2": "11,4% (140 orang)", "tw3": null, "keterangan": "Target tahunan terpenuhi pada Triwulan II melalui dua pelatihan"},
+        {"sasaran": "Meningkatnya Pemberdayaan Lembaga dalam Pengelolaan Desa Wisata", "indikator": "Persentase Desa Wisata Berkembang", "target": "11% (3 desa wisata)", "tw1": null, "tw2": null, "tw3": null, "keterangan": "Dijadwalkan pada Triwulan IV"}
+      ],
+      "pelatihan": [
+        {"nama": "Workshop Keamanan dan Keselamatan di Destinasi Wisata", "peserta": 100, "tanggal": "18-19 Juni 2026", "lokasi": "Kecamatan Sei Bingai (Explore Sumatera dan Pamah View)", "mitra": "Basarnas Medan, BPBD Kabupaten Langkat", "anggaran": 97120000, "realisasi": 96096000},
+        {"nama": "Workshop Pengembangan Desa Wisata Berbasis Kuliner", "peserta": 40, "tanggal": "26 Juni 2026", "lokasi": "Desa Wisata Namo Sialang, Kecamatan Batang Serangan", "mitra": "Indonesia Chef Association Sumatera Utara, Dinas Kesehatan Kabupaten Langkat", "anggaran": 31323500, "realisasi": 30273500}
+      ]
+    },
+    {
+      "bidang": "Bidang Pemasaran, Acara dan Industri Ekonomi Kreatif",
+      "indikator": [
+        {"sasaran": "Meningkatnya Jangkauan Pemasaran Pariwisata", "indikator": "Persentase Peningkatan Informasi Pemasaran Pariwisata", "target": "6% (45 informasi)", "tw1": "1,46% (11 informasi)", "tw2": "1,73% (13 informasi)", "tw3": "2,12% (16 informasi)", "keterangan": "Kumulatif 40 informasi hingga Triwulan III"},
+        {"sasaran": "Meningkatnya Pengembangan Ekonomi Kreatif", "indikator": "Persentase Pelaku Ekonomi Kreatif yang Memiliki Hak Kekayaan Intelektual", "target": "33% (1 orang)", "tw1": null, "tw2": null, "tw3": null, "keterangan": "Dijadwalkan pada Triwulan IV"},
+        {"sasaran": "Meningkatnya Kapasitas Pemasaran Produk Pariwisata dan Ekonomi Kreatif", "indikator": "Persentase Pelaku Pariwisata dan Ekonomi Kreatif yang Aktif dan Tervalidasi", "target": "15% (25 orang)", "tw1": "3,6% (6 orang)", "tw2": "4,2% (7 orang)", "tw3": null, "keterangan": "Kumulatif 13 orang tervalidasi"}
+      ],
+      "informasi_per_tw": [11, 13, 16, null],
+      "target_informasi": 45,
+      "pelaku_ekraf_tervalidasi": {"wilayah": "Kecamatan Stabat", "jumlah": 13, "per_subsektor": {"Kriya": 4, "Fotografi": 4, "Fashion": 2, "Desain Komunikasi Visual": 1, "Desain Interior": 1, "Seni Pertunjukan": 1}},
+      "kanal_publikasi": "Instagram @pesona.wisata.langkat"
+    },
+    {
+      "bidang": "Bidang Kebudayaan",
+      "indikator": [
+        {"sasaran": "Meningkatnya Cagar Budaya yang Ditetapkan atau Dikelola", "indikator": "Persentase Cagar Budaya yang Dikelola", "target": "22,22%", "tw1": null, "tw2": null, "tw3": null, "keterangan": "Penetapan dijadwalkan pada Triwulan IV"},
+        {"sasaran": "Meningkatnya Cagar Budaya yang Ditetapkan atau Dikelola", "indikator": "Tinjauan Partisipasi Masyarakat terhadap Sejarah Lokal", "target": "100%", "tw1": null, "tw2": null, "tw3": null, "keterangan": "Dijadwalkan pada Triwulan IV"},
+        {"sasaran": "Meningkatnya Objek Pemajuan Kebudayaan", "indikator": "Persentase Peningkatan OPK yang Dilindungi, Dikembangkan dan Dimanfaatkan", "target": "8,50%", "tw1": "0,63% (3 objek)", "tw2": "1,26% (6 objek)", "tw3": "1,68% (8 objek)", "keterangan": "Angka kumulatif"},
+        {"sasaran": "Meningkatnya Objek Pemajuan Kebudayaan", "indikator": "Persentase Kelompok Kesenian yang Dibina Tata Kelola Sanggarnya", "target": "47%", "tw1": "10,86% (5 sanggar)", "tw2": "21,73% (10 sanggar)", "tw3": "35,25% (16 sanggar)", "keterangan": "Basis 46 sanggar terdaftar; angka kumulatif"}
+      ],
+      "sanggar_dibina_kumulatif": [5, 10, 16, null],
+      "basis_sanggar": 46,
+      "museum": [
+        {"kegiatan": "Penyediaan sarana museum (jalan paving block)", "target": "1 unit", "anggaran": 95100000, "realisasi": 94265650},
+        {"kegiatan": "Revitalisasi sarana dan prasarana museum", "target": "1 unit", "anggaran": 140000000, "realisasi": null},
+        {"kegiatan": "Pelindungan, pengembangan dan pemanfaatan koleksi museum", "target": "8 koleksi", "anggaran": 11700000, "realisasi": null}
+      ],
+      "catatan": ["M6"]
+    },
+    {
+      "bidang": "Sekretariat",
+      "indikator": [
+        {"sasaran": "Meningkatnya Konsistensi Dokumen Perencanaan Kinerja dan Penganggaran", "indikator": "Persentase Konsistensi Dokumen Perencanaan dan Penganggaran", "target": "100%", "tw1": "83%", "tw2": "83%", "tw3": "83%", "keterangan": "5 dokumen: Renja 2026, Renstra 2025-2029, DPA 2026, Matriks Rencana Aksi 2026, IKU Perangkat Daerah"},
+        {"sasaran": "Meningkatnya Hasil Evaluasi Kinerja", "indikator": "Nilai Evaluasi AKIP", "target": "BB (70-79,99)", "tw1": null, "tw2": null, "tw3": "BB (70,30)", "keterangan": "LHE Inspektorat 22 Juli 2026"}
+      ],
+      "laporan_monev_terbit": 3,
+      "laporan_monev_target": 4
+    }
+  ],
+  "anggaran": {
+    "posisi": "Bahan paparan evaluasi SAKIP Triwulan III, 16 November 2026",
+    "program": [
+      {"kode": "3.26.02", "program": "Program Peningkatan Daya Tarik Destinasi Pariwisata", "pagu": 838014000, "realisasi": 205079000},
+      {"kode": "3.26.03", "program": "Program Pemasaran Pariwisata", "pagu": 84988000, "realisasi": 60688000},
+      {"kode": "3.26.05", "program": "Program Pengembangan Sumber Daya Pariwisata dan Ekonomi Kreatif", "pagu": 133714000, "realisasi": 66998664},
+      {"kode": "-", "program": "Program Pengembangan Ekonomi Kreatif melalui Pemanfaatan dan Perlindungan Hak Kekayaan Intelektual", "pagu": 0, "realisasi": 0},
+      {"kode": "2.22.02", "program": "Program Pengembangan Kebudayaan", "pagu": 86800000, "realisasi": 86400000},
+      {"kode": "2.22.05", "program": "Program Pelestarian dan Pengelolaan Cagar Budaya", "pagu": 204900000, "realisasi": 240713090},
+      {"kode": "2.22.06", "program": "Program Pengelolaan Permuseuman", "pagu": 246800000, "realisasi": 105465650},
+      {"kode": "2.22.01", "program": "Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota", "pagu": 5171854568, "realisasi": 3460603512}
+    ],
+    "jumlah_pagu_hitung": 6767070568,
+    "jumlah_realisasi_hitung": 4225947916,
+    "persentase_hitung": 62.45,
+    "jumlah_pagu_tertulis_di_paparan": 7767070568,
+    "persentase_tertulis_di_paparan": 54.40,
+    "catatan": ["M7", "M8"]
+  },
+  "rencana_aksi_kegiatan": [
+    {"bidang": "Destinasi", "kegiatan": "Penyusunan Kajian RIPPARDA Kabupaten Langkat 2026-2045", "target": "1 dokumen", "anggaran": 118692000, "progres": "Koordinasi tenaga ahli, pemaparan rencana pendahuluan, pendataan dan survei lapangan destinasi bersama kecamatan dan desa"},
+    {"bidang": "Destinasi", "kegiatan": "Penanaman bibit bambu Tamiang di Ekowisata Tangkahan", "target": "1 kegiatan", "anggaran": 35255000, "realisasi": 35075000, "progres": "Survei bibit dan penanaman telah terlaksana"},
+    {"bidang": "Destinasi", "kegiatan": "Pengadaan sarana dan prasarana destinasi pariwisata", "target": "1 sarana (TW I), 3 sarana (TW II), 3 sarana (TW III)", "anggaran": 550000000, "progres": "Mesin babat taman; kolam dan gazebo di Ekowisata Tangkahan; pemeliharaan taman Bukit Lawang; tong sampah 3 in 1 fiberglass; persiapan renovasi panggung Taman Budaya"},
+    {"bidang": "Destinasi", "kegiatan": "Monitoring dan evaluasi pengelolaan desa wisata", "target": "3 desa wisata", "anggaran": 5623500, "progres": "Dijadwalkan pada Triwulan IV"},
+    {"bidang": "Pemasaran", "kegiatan": "Publikasi media offline peringatan Hari Jadi Kabupaten Langkat", "target": "1 kegiatan", "anggaran": 84988000, "realisasi": 52028000, "progres": "Terlaksana pada Triwulan I"},
+    {"bidang": "Kebudayaan", "kegiatan": "Pelindungan cagar budaya (revitalisasi atau perbaikan ringan)", "target": "4 objek", "anggaran": 204900000, "realisasi": 187723422, "progres": "4 objek cagar budaya telah diperbaiki pada Triwulan II"},
+    {"bidang": "Kebudayaan", "kegiatan": "Pelindungan, pengembangan dan pemanfaatan OPK", "target": "15 objek", "anggaran": 50000000, "realisasi": 50000000, "progres": "8 OPK terealisasi hingga Triwulan III"},
+    {"bidang": "Kebudayaan", "kegiatan": "Pembinaan SDM, lembaga dan pranata kebudayaan", "target": "28 orang", "anggaran": 36800000, "realisasi": 27300000, "progres": "Penampilan kesenian dan pembinaan rekomendasi sanggar seni"},
+    {"bidang": "Sekretariat", "kegiatan": "Penyusunan pohon kinerja hingga level individu pegawai", "target": "1 dokumen", "progres": "Selesai pada Triwulan I"},
+    {"bidang": "Sekretariat", "kegiatan": "Reviu usulan kegiatan bidang dalam penyusunan Renja 2026", "target": "1 dokumen", "progres": "Selesai pada Triwulan I"},
+    {"bidang": "Sekretariat", "kegiatan": "Penginputan capaian kinerja bidang setiap triwulan", "target": "4 laporan", "progres": "3 laporan Monev (Triwulan I-III) telah tersusun"}
+  ],
+  "tindak_lanjut_lhe_2025": {
+    "jumlah_rekomendasi": 14,
+    "jumlah_selesai": 14,
+    "waktu_pelaksanaan": "Maret-Juli 2026",
+    "sumber": "LHE 2025/LHE Disbudpar.xlsx (lembar 2025)",
+    "catatan": ["M9"]
+  },
+  "tindak_lanjut_lhe": {
+    "tahun_rekomendasi": 2026,
+    "jumlah_rekomendasi": 9,
+    "jumlah_selesai": 9,
+    "waktu_pelaksanaan": "Juli-Agustus 2026",
+    "berita_acara": "Berita Acara Tindak Lanjut Rekomendasi Hasil Evaluasi AKIP, Inspektorat Kabupaten Langkat, 30 November 2026",
+    "rekomendasi": [
+      "Penyempurnaan Pohon Kinerja sesuai Permenpan-RB Nomor 89 Tahun 2021",
+      "Perbaikan Perjanjian Kinerja Perubahan 2026 pasca formalisasi RPJMD",
+      "Penyempurnaan sasaran strategis dan indikator agar berorientasi hasil dan memenuhi kriteria SMART",
+      "Penyusunan Rencana Aksi untuk setiap level jabatan",
+      "Format Monev Rencana Aksi yang memuat capaian kinerja, program/kegiatan dan anggaran",
+      "Kelengkapan bukti pengukuran kinerja berjenjang (reviu, undangan, daftar hadir, notulensi)",
+      "Perbaikan Laporan Kinerja (benchmark, rekomendasi perbaikan, penggunaan SDM, saran spesifik)",
+      "Penyajian perbandingan capaian dengan provinsi atau nasional dalam LAKIP",
+      "Penyesuaian indikator dan target bila terdapat perubahan RPJMD dan Renstra"
+    ]
+  },
+  "kendala_dan_strategi": [
+    {"isu": "Kunjungan wisatawan", "kendala": "Curah hujan tinggi yang memicu banjir dan longsor di beberapa destinasi sehingga minat kunjungan menurun pada Triwulan III", "strategi": ["Informasi dan peringatan dini melalui plang imbauan dan spanduk", "Penyediaan tali pengaman pada destinasi rawan bencana", "Pelatihan keamanan dan keselamatan bagi pemandu wisata", "Koordinasi dengan kecamatan, desa dan pengelola destinasi", "Sinergi dengan BPBD dalam penyusunan rencana kontinjensi bencana hidrometeorologi"]},
+    {"isu": "Penetapan cagar budaya", "kendala": "Kajian akademis, inventarisasi data dukung, dan kelengkapan legalitas objek (status kepemilikan dan batas situs) memerlukan koordinasi lintas sektor", "strategi": ["Percepatan sidang Tim Ahli Cagar Budaya", "Percepatan pengumpulan data administratif, historis dan teknis 5 calon cagar budaya", "Penetapan Surat Keputusan pada Triwulan IV untuk mencapai 30 cagar budaya"]},
+    {"isu": "Objek Pemajuan Kebudayaan", "kendala": "Identifikasi, peninjauan dan pengumpulan data dukung OPK memerlukan penelusuran lapangan", "strategi": ["Realisasi bertahap per triwulan", "Pelibatan komunitas budaya, tokoh masyarakat dan tim teknis"]}
+  ],
+  "prestasi": [
+    {"tahun": 2024, "prestasi": "Penetapan Tradisi Lisan Dedeng Langkat sebagai Warisan Budaya Takbenda Indonesia"},
+    {"tahun": 2025, "prestasi": "Penetapan Hak Kekayaan Intelektual untuk produk kuliner Halua"},
+    {"tahun": null, "prestasi": "Penetapan Kawasan Industri Kreatif Kampung Batik Dhany Rose, Brandan Barat"}
+  ],
+  "cagar_budaya_ditetapkan": [
+    "Gedung Kerapatan Sultan Langkat/Museum Daerah Kabupaten Langkat",
+    "Masjid Azizi",
+    "Komplek Makam Kesultanan Langkat",
+    "Madrasah (Maktab) Al-Aziziyah Jam'iyah Mahmudiyah",
+    "Makam Raja Ahmad",
+    "Rumah Pengulu Bale",
+    "Masjid Raya Kejuruan Selesai",
+    "Makam Tuan Guru Besilam",
+    "Masjid Raya Stabat",
+    "Ulu Balang",
+    "Rumah Datuk Pulau Kampai",
+    "Sumur Minyak Telaga Tunggal I",
+    "Mangkuk Keramik Bertutup Logo KPM",
+    "Buli-buli/Kamchem",
+    "Pesanggrahan Sultan Siak",
+    "Kolam Kesultanan Langkat",
+    "Piring Lebar Logo Dove",
+    "Mangkuk Keramik Bertutup Logo Liberty-J&G Meakin England",
+    "Piring Logo HM DA",
+    "Piring Saji Logo Gretha Geschulzt",
+    "Kawasan Masjid Azizi",
+    "Makam Wan Sopan",
+    "Bukit Kerang Desa Paya Rengas Dusun V Hinai",
+    "Kantor Pos Tanjung Pura",
+    "Situs Bukit Kerang Desa Baru Pasar VIII Hinai"
+  ],
+  "catatan_metodologi": {
+    "M1": "Rumus pertumbuhan per triwulan dalam bahan paparan disajikan dalam bentuk gambar. Angka 1,05%, 6,87% dan -12,7% dikutip sesuai paparan Triwulan III. Dokumen Triwulan I mencantumkan angka 0,47% (Teks Paparan) dan 2,99% (lembar Realisasi Triwulan 1) untuk Triwulan I dengan cara hitung yang berbeda.",
+    "M2": "Target 33,9% pada Perjanjian Kinerja dihitung dengan formula IKU (realisasi 2025 sebesar 31,7% ditambah target Renstra 2026 sebesar 2,2%). Target Renstra 2026 sebesar 2,2% setara 280.714 kunjungan (274.671 x 1,022). Perhitungan ulang pertumbuhan 2025 dari data LAKIP menghasilkan 31,80% ((274.671 - 208.400) / 208.400), sedangkan LAKIP mencantumkan 31,7%.",
+    "M3": "Persentase 18,79% dihitung dari 25 cagar budaya dibagi 133 objek diduga cagar budaya. Target 22,22% untuk 30 objek setara dengan basis pembagi 135 objek; dengan basis 133 objek, 30 objek setara 22,56%.",
+    "M4": "Perjanjian Kinerja Kepala Dinas menetapkan target OPK 24% (113 dari 473 objek), sedangkan Renstra 2025-2029 dan indikator Bidang Kebudayaan menggunakan target 8,50%. Realisasi 8 objek setara 1,69% (8/473); paparan mencantumkan 1,68%.",
+    "M5": "Renstra 2025-2029 menetapkan target skor 72 untuk tahun 2026, sedangkan Perjanjian Kinerja menggunakan rentang predikat BB (70-79,99). Nilai komponen 2025 dan 2026 pada paparan identik karena LHE yang diterima pada 22 Juli 2026 adalah hasil evaluasi atas kinerja tahun 2025.",
+    "M6": "Persentase pembinaan sanggar dihitung terhadap 46 sanggar terdaftar. Perhitungan ulang 16/46 menghasilkan 34,78%; paparan mencantumkan 35,25%.",
+    "M7": "Jumlah pagu delapan program dalam paparan Triwulan III tertulis Rp7.767.070.568 dengan realisasi 54,40%. Penjumlahan pagu per program (sama dengan Perjanjian Kinerja dan DPA) menghasilkan Rp6.767.070.568, sehingga persentase realisasi menjadi 62,45%. Selisih Rp1.000.000.000 perlu dikonfirmasi dengan DPA Perubahan atau data SIPD.",
+    "M8": "Realisasi Program Pelestarian dan Pengelolaan Cagar Budaya tercatat Rp240.713.090 atau 117,48% dari pagu Rp204.900.000, sedangkan Monev mencatat realisasi sub kegiatan Pelindungan Cagar Budaya sebesar Rp187.723.422. Angka ini perlu dikonfirmasi dengan dokumen pelaksanaan anggaran perubahan.",
+    "M9": "Matriks tindak lanjut LHE 2025 memuat 14 butir rekomendasi. Narasi paparan Triwulan II menyebut 12 temuan dan 12 rekomendasi, sedangkan teks paparan Triwulan I menyebut 9 rekomendasi. Website menggunakan matriks tindak lanjut sebagai acuan karena memuat status per butir."
+  }
+}
