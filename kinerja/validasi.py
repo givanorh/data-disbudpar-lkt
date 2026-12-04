@@ -8,8 +8,10 @@ Tiga tingkat hasil:
 """
 import math
 
-from . import narasi
-from .turunan import cari_iku, hitung
+from . import narasi, tahunan
+from .turunan import FORMAT_TAHUNAN, cari_iku, hitung
+
+FORMAT_SAH = {None, FORMAT_TAHUNAN}
 
 STATUS_SAH = {"terisi", "belum diisi"}
 # Narasi yang hanya dirender bila syaratnya terpenuhi (lihat templates/laporan.html).
@@ -72,10 +74,21 @@ def periksa(d, tahun=None):
         h.cek(True, f"{d['tahun']}: status '{d['status']}', pemeriksaan angka dilewati")
         return h
 
+    if d.get("format") not in FORMAT_SAH:
+        h.galat(f"kunci 'format' wajib '{FORMAT_TAHUNAN}' atau tidak diisi")
+        return h
+    if d.get("format") == FORMAT_TAHUNAN:
+        tahunan.periksa_struktur(d, h)
+        if h.galat_list:
+            return h
+        tahunan.periksa_aturan(d, h)
+        _token_narasi(d, h)
+        return h
     _struktur(d, h)
     if h.galat_list:
         return h
     _aturan(d, h)
+    _token_narasi(d, h)
     return h
 
 
@@ -208,7 +221,9 @@ def _aturan(d, h):
     for kode in sorted(set(catatan) - rujukan):
         h.cek(False, f"catatan metodologi {kode} tidak dirujuk oleh data")
 
-    # Token narasi
+
+
+def _token_narasi(d, h):
     h_turunan = hitung(d)
     token = h_turunan["token"]
     teks = [(k, v) for k, v in d["narasi"].items()

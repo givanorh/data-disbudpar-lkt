@@ -353,3 +353,24 @@ Berkas yang belum dibaca isinya didominasi pindaian bukti pembayaran Ganti Uang 
 | SK IKU KADIS 2026.pdf | pdf | Versi PDF dari dokumen yang sudah dibaca dalam format docx/xlsx/pptx atau bagian lain |
 | SK IKU KADIS.pdf | pdf | Versi PDF dari dokumen yang sudah dibaca dalam format docx/xlsx/pptx atau bagian lain |
 | SK Penetapan IKU Kadis Disbudpar 2025-2029.docx | docx | Dibaca penuh |
+
+## 3. Sumber data Tahun 2023, 2024, dan 2025
+
+Pembacaan dilakukan pada 4 Desember 2026 melalui konektor Google Drive. Tiga tautan dari pemilik proyek: folder "SAKIP (2025)", folder "DINAS KEBUDAYAAN DAN PARIWISATA" (2024), dan berkas untuk 2023. Berkas yang ditautkan untuk 2023 berjudul "RENCANA AKSI KINERJA TAHUN 2024.pdf" dan berisi rencana aksi 2024, sehingga dipakai sebagai sumber pagu awal 2024. Data 2023 diambil dari berkas lain dalam folder "bukti dukung sakip 2023" serta tabel pembanding LAKIP 2024 dan 2025. LAKIP 2023 dan PK 2023 tidak ditemukan.
+
+| Tahun | Berkas | Jenis | Status | Dipakai untuk |
+|---|---|---|---|---|
+| 2025 | LAKIP Disbudpar 2025.docx (versi final) | docx | Dibaca penuh | IKU, PK murni dan perubahan, kunjungan 2020-2025 dan per destinasi, daftar cagar budaya dan OPK, kendala, prestasi, realisasi anggaran 2021-2025 |
+| 2025 | Monev Disbudpar TW 4.xlsx | xlsx | Dibaca penuh | Kunjungan dan target per triwulan, capaian kegiatan per bidang |
+| 2025 | Bahan Paparan Evaluasi SAKIP 2026 TW III | pptx | Dibaca penuh (Desember 2026) | Nilai komponen AKIP tahun 2025 |
+| 2024 | LAKIP 2024 DISBUDPAR REVISI.pdf (118 halaman) | pdf | Dibaca penuh | IKU, PK murni dan perubahan, kunjungan, objek wisata budaya lokal, analisis keberhasilan, realisasi anggaran, PAD, prestasi |
+| 2024 | IKU 2024.docx | docx | Dibaca penuh | Formula dan definisi operasional IKU |
+| 2024 | Monev Rencana Aksi Disbudpar 2024.xlsx | xlsx | Dibaca penuh | Capaian kegiatan per bidang (pelatihan, event, Dekranasda, sejarah, museum) |
+| 2024 | RENCANA AKSI KINERJA TAHUN 2024.pdf | pdf | Dibaca penuh | Target kegiatan dan pagu awal per program |
+| 2023 | Monev Tahun 2023.xlsx | xlsx | Dibaca penuh | Pagu akhir, realisasi fisik dan keuangan per program dan subkegiatan (Desember 2023) |
+| 2023 | RENCANA AKSI KINERJA TAHUN 2023.pdf | pdf | Dibaca penuh | Target kegiatan dan pagu awal per program |
+| 2023 | Format Tindak Lanjut AKIP.pdf (Berita Acara 17 Mei 2024) | pdf | Dibaca penuh | Nomor LHE AKIP 2023 dan tindak lanjutnya |
+| 2023 | Monev Tahun 2023.pdf, SKP, SPM TPP, SOP, presensi, tangkapan layar | pdf, docx, png | Dicatat sebagai bukti dukung; tidak memuat indikator kinerja | - |
+
+Data pribadi dalam sumber (nama dan nomor telepon pelaku ekonomi kreatif dan pengelola desa wisata, NIP) tidak dimuat di situs.
+

@@ -1,6 +1,8 @@
 """Halaman publik dan kontrak data untuk desain (AGENTS.md bagian 3)."""
 from conftest import muat
 
+from kinerja import repositori
+
 
 def test_laporan_2026_memuat_angka_utama(klien):
     html = klien.get("/2026/").get_data(as_text=True)
@@ -27,18 +29,25 @@ def test_narasi_tanpa_token_mentah(klien):
     assert "(belum tersedia)" not in html
 
 
-def test_tahun_belum_diisi_dan_tidak_terdaftar(klien):
-    r = klien.get("/2025/")
+def test_tahun_belum_diisi_dan_tidak_terdaftar(app, klien):
+    with app.app_context():
+        kerangka = {"tahun": 2027, "status": "belum diisi", "posisi_data": None,
+                    "instansi": "Dinas Kebudayaan dan Pariwisata Kabupaten Langkat"}
+        versi, _ = repositori.simpan_draf(2027, kerangka, None, "uji", "impor")
+        repositori.terbitkan(2027, versi, "uji")
+    r = klien.get("/2027/")
     assert r.status_code == 200 and "halaman disiapkan" in r.get_data(as_text=True)
+    assert 'data-tahun="2027" data-status="belum-diisi"' in klien.get("/").get_data(as_text=True)
     assert klien.get("/2030/").status_code == 404
     assert klien.get("/data/2030.json").status_code == 404
 
 
 def test_beranda_menampilkan_kartu_tahun(klien):
     html = klien.get("/").get_data(as_text=True)
-    assert 'data-tahun="2026" data-status="terisi"' in html
-    assert 'data-tahun="2023" data-status="belum-diisi"' in html
+    for tahun in (2023, 2024, 2025, 2026):
+        assert f'data-tahun="{tahun}" data-status="terisi"' in html
     assert "216.301" in html
+    assert "Akhir tahun anggaran 2023. Kunjungan wisatawan 130.000 orang" in html
 
 
 def test_data_json_sama_dengan_dokumen_terbit_dan_ber_etag(klien):

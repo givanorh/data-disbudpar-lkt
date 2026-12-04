@@ -1,0 +1,348 @@
+{% extends "dasar.html" %}
+{#- Templat untuk dokumen berformat tahunan (tahun yang sudah ditutup dengan LAKIP).
+    Id, atribut data-*, dan struktur figure/table adalah kontrak dengan assets/js/site.js
+    (lihat AGENTS.md bagian 3 dan docs/BRIEF-DESAIN.md bagian "Halaman format tahunan"). -#}
+{% set tahun = d.tahun %}
+{% set ns = namespace(bab=0, t=0) %}
+{% macro nomor() %}{% set ns.t = ns.t + 1 %}Tabel {{ ns.bab }}.{{ ns.t }}{% endmacro %}
+{% macro catatan_ref(daftar) %}{% for c in daftar %}{% if loop.first %} ({% endif %}catatan <a href="#{{ c }}">{{ c }}</a>{% if not loop.last %}, {% else %}){% endif %}{% endfor %}{% endmacro %}
+{% macro isi(nilai) %}{{ nilai if nilai not in (None, '') else '-' }}{% endmacro %}
+{% set k = h.kunjungan %}
+{% set ag = h.anggaran %}
+{% set iku_k = ik.get('kunjungan') %}
+{% set iku_b = ik.get('budaya') %}
+{% set iku_a = ik.get('akip') %}
+
+{% block judul %}Kinerja {{ d.instansi }} Tahun {{ tahun }}{% endblock %}
+{% block meta %}<meta name="description" content="Capaian kinerja {{ d.instansi }} Tahun {{ tahun }}: kunjungan wisatawan, pelestarian budaya, akuntabilitas kinerja, dan realisasi anggaran.">{% endblock %}
+{% block atribut_body %}data-tahun="{{ tahun }}" data-format="tahunan" data-sumber-data="{{ sumber_data }}"{% if pratinjau %} data-pratinjau="ya"{% endif %}{% endblock %}
+
+{% block isi %}
+<main>
+<article id="laporan-{{ tahun }}">
+
+<header>
+  {%- if pratinjau %}
+  <p role="status" id="pemberitahuan-pratinjau">Pratinjau draf versi {{ meta.versi }}. Halaman ini belum terbit.</p>
+  {%- endif %}
+  <h1>Kinerja {{ d.instansi }} Tahun {{ tahun }}</h1>
+  <p>Posisi data: {{ d.posisi_data }}.</p>
+</header>
+
+<section id="pengantar">
+  {{ n('pengantar') }}
+</section>
+
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="ringkasan">
+  <h2>{{ ns.bab }}. Ringkasan Kinerja</h2>
+  <ul id="angka-utama" data-komponen="kartu-angka">
+    {%- for c in h.kartu %}
+    <li data-metrik="{{ c.metrik }}" data-nilai="{{ c.nilai if c.nilai is not none else '' }}"><strong>{{ c.judul }}</strong> {{ c.teks }}</li>
+    {%- endfor %}
+  </ul>
+  {{ n('ringkasan') }}
+  <table id="tabel-iku" data-sumber="iku">
+    <caption>{{ nomor() }} Capaian Indikator Kinerja Utama Tahun {{ tahun }}</caption>
+    <thead>
+      <tr><th scope="col">Sasaran Strategis</th><th scope="col">Indikator Kinerja</th><th scope="col">Target</th><th scope="col">Realisasi</th><th scope="col">Capaian Tertulis</th><th scope="col">Capaian Hitung Ulang</th></tr>
+    </thead>
+    <tbody>
+      {%- for x in h.iku_tabel %}
+      <tr data-iku="{{ x.id }}">
+        <td>{{ x.sasaran }}</td>
+        <td>{{ x.indikator }}{{ catatan_ref(x.catatan) }}</td>
+        <td>{{ isi(x.target) }}</td><td>{{ isi(x.realisasi) }}</td><td>{{ isi(x.capaian_tertulis) }}</td><td>{{ isi(x.capaian_hitung) }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="kerangka">
+  <h2>{{ ns.bab }}. Kerangka Kinerja {{ tahun }}</h2>
+  <dl id="dasar-perencanaan">
+    <dt>RPJMD</dt><dd>{{ d.dasar_perencanaan.rpjmd }}</dd>
+    <dt>Renstra</dt><dd>{{ d.dasar_perencanaan.renstra }}</dd>
+    <dt>Dasar target</dt><dd>{{ d.dasar_perencanaan.perjanjian_kinerja }}</dd>
+  </dl>
+  {{ n('kerangka') }}
+  {%- set ada_murni = d.iku|selectattr('target_pk_murni')|list %}
+  {%- if ada_murni %}
+  <table id="tabel-target-pk" data-sumber="iku">
+    <caption>{{ nomor() }} Target Perjanjian Kinerja Murni dan Target Akhir Tahun {{ tahun }}</caption>
+    <thead>
+      <tr><th scope="col">Indikator Kinerja</th><th scope="col">Target PK Murni</th><th scope="col">Target Akhir</th></tr>
+    </thead>
+    <tbody>
+      {%- for x in d.iku %}
+      <tr><td>{{ x.indikator }}</td><td>{{ isi(x.target_pk_murni) }}</td><td>{{ isi(x.target) }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}
+</section>
+
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+{% set sub = namespace(i=0) %}
+<section id="capaian-iku">
+  <h2>{{ ns.bab }}. Capaian Indikator Kinerja Utama</h2>
+
+{%- if iku_k and k %}
+{% set sub.i = sub.i + 1 %}
+<section id="iku-kunjungan">
+  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_k.sasaran }}</h3>
+  {{ n('iku-kunjungan') }}
+  <figure id="grafik-kunjungan-tahunan" data-grafik="batang" data-jalur="kunjungan_tahunan" data-sumbu-x="tahun" data-sumbu-y="jumlah">
+    <table>
+      <caption>{{ nomor() }} Kunjungan Wisatawan {{ k.seri[0].tahun }}-{{ tahun }}</caption>
+      <thead>
+        <tr><th scope="col">Tahun</th><th scope="col">Wisnus</th><th scope="col">Wisman</th><th scope="col">Jumlah</th><th scope="col">Pertumbuhan</th></tr>
+      </thead>
+      <tbody>
+        {%- for x in k.seri %}
+        <tr><th scope="row">{{ x.tahun }}</th><td>{{ x.wisnus|angka }}</td><td>{{ x.wisman|angka }}</td><td>{{ x.jumlah|angka }}</td><td>{{ x.pertumbuhan_pct|persen(2, False) if x.pertumbuhan_pct is not none else '-' }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <figcaption>Pertumbuhan dihitung ulang dari jumlah kunjungan tahun sebelumnya.</figcaption>
+  </figure>
+
+  {%- if k.triwulan %}
+  <section id="iku-kunjungan-triwulan">
+    <h4>Kunjungan per Triwulan</h4>
+    {{ n('iku-kunjungan-triwulan') }}
+    <figure id="grafik-kunjungan" data-grafik="batang" data-jalur="iku[id=kunjungan].triwulan" data-sumbu-x="tw" data-sumbu-y="kunjungan" data-pembanding="target">
+      <table>
+        <caption>{{ nomor() }} Kunjungan dan Target per Triwulan Tahun {{ tahun }}</caption>
+        <thead>
+          <tr><th scope="col">Triwulan</th><th scope="col">Kunjungan</th><th scope="col">Target</th><th scope="col">Capaian</th></tr>
+        </thead>
+        <tbody>
+          {%- for x in k.triwulan %}
+          <tr><th scope="row">{{ x.tw|triwulan }}</th><td>{{ x.kunjungan|angka }}</td><td>{{ x.target|angka }}</td><td>{{ x.capaian_pct|persen(2, False) if x.capaian_pct is not none else '-' }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Jumlah</th><td>{{ k.triwulan|sum(attribute='kunjungan')|angka }}</td><td>{{ k.triwulan|sum(attribute='target')|angka }}</td><td>{{ h.token.capaian_kunjungan_hitung or '-' }}</td></tr>
+        </tfoot>
+      </table>
+    </figure>
+  </section>
+  {%- endif %}
+
+  {%- if k.destinasi %}
+  <section id="iku-kunjungan-destinasi">
+    <h4>Kunjungan per Destinasi</h4>
+    {{ n('iku-kunjungan-destinasi') }}
+    <figure id="grafik-kunjungan-destinasi" data-grafik="batang-horizontal" data-jalur="kunjungan_destinasi" data-sumbu-x="destinasi" data-sumbu-y="jumlah">
+      <table>
+        <caption>{{ nomor() }} Kunjungan Wisatawan per Destinasi Tahun {{ tahun }}</caption>
+        <thead>
+          <tr><th scope="col">Destinasi</th><th scope="col">Wisnus</th><th scope="col">Wisman</th><th scope="col">Jumlah</th><th scope="col">Porsi</th></tr>
+        </thead>
+        <tbody>
+          {%- for x in k.destinasi %}
+          <tr><th scope="row">{{ x.destinasi }}</th><td>{{ x.wisnus|angka }}</td><td>{{ x.wisman|angka }}</td><td>{{ x.jumlah|angka }}</td><td>{{ x.porsi_pct|persen(2, False) }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Jumlah</th><td>{{ k.destinasi|sum(attribute='wisnus')|angka }}</td><td>{{ k.destinasi|sum(attribute='wisman')|angka }}</td><td>{{ k.destinasi|sum(attribute='jumlah')|angka }}</td><td>100,00%</td></tr>
+        </tfoot>
+      </table>
+    </figure>
+  </section>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{%- if iku_b %}
+{% set sub.i = sub.i + 1 %}
+<section id="iku-budaya">
+  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_b.sasaran }}</h3>
+  {{ n('iku-budaya') }}
+  {%- if iku_b.rincian %}
+  <figure id="grafik-budaya-rincian" data-grafik="donat" data-jalur="iku[id=budaya].rincian">
+    <table>
+      <caption>{{ nomor() }} Rincian Realisasi {{ iku_b.indikator }} Tahun {{ tahun }}</caption>
+      <thead><tr><th scope="col">Komponen</th><th scope="col">Jumlah Objek</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cagar budaya</th><td>{{ iku_b.rincian.cagar_budaya|angka }}</td></tr>
+        <tr><th scope="row">Objek Pemajuan Kebudayaan</th><td>{{ iku_b.rincian.opk|angka }}</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Jumlah</th><td>{{ (iku_b.rincian.cagar_budaya + iku_b.rincian.opk)|angka }}</td></tr></tfoot>
+    </table>
+  </figure>
+  {%- endif %}
+  {%- if d.opk_dilestarikan %}
+  <table id="tabel-opk" data-sumber="opk_dilestarikan">
+    <caption>{{ nomor() }} Objek Pemajuan Kebudayaan yang Dilestarikan Tahun {{ tahun }}</caption>
+    <thead><tr><th scope="col">No.</th><th scope="col">Jenis OPK</th><th scope="col">Jumlah Objek</th></tr></thead>
+    <tbody>
+      {%- for x in d.opk_dilestarikan %}
+      <tr><td>{{ loop.index }}</td><td>{{ x.nama }}</td><td>{{ x.jumlah_objek|angka }}</td></tr>
+      {%- endfor %}
+    </tbody>
+    <tfoot><tr><th scope="row" colspan="2">Jumlah</th><td>{{ d.opk_dilestarikan|sum(attribute='jumlah_objek')|angka }}</td></tr></tfoot>
+  </table>
+  {%- endif %}
+  {%- if d.cagar_budaya %}
+  <table id="tabel-cagar-budaya" data-sumber="cagar_budaya">
+    <caption>{{ nomor() }} Cagar Budaya yang Ditetapkan atau Dikelola Tahun {{ tahun }}</caption>
+    <thead><tr><th scope="col">No.</th><th scope="col">Nama</th><th scope="col">Kategori</th></tr></thead>
+    <tbody>
+      {%- for x in d.cagar_budaya %}
+      <tr><td>{{ loop.index }}</td><td>{{ x.nama }}</td><td>{{ x.kategori }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{%- if iku_a %}
+{% set sub.i = sub.i + 1 %}
+<section id="iku-akip">
+  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_a.sasaran }}</h3>
+  {{ n('iku-akip') }}
+  {%- if iku_a.komponen %}
+  <figure id="grafik-akip" data-grafik="batang-horizontal" data-jalur="iku[id=akip].komponen" data-sumbu-x="komponen" data-sumbu-y="nilai" data-pembanding="bobot">
+    <table>
+      <caption>{{ nomor() }} Nilai Komponen Evaluasi AKIP Tahun {{ tahun }}</caption>
+      <thead><tr><th scope="col">Komponen</th><th scope="col">Bobot</th><th scope="col">Nilai</th><th scope="col">Nilai terhadap Bobot</th></tr></thead>
+      <tbody>
+        {%- for x in iku_a.komponen %}
+        <tr><th scope="row">{{ x.komponen }}</th><td>{{ x.bobot|angka }}</td><td>{{ x.nilai|angka(2) }}</td><td>{{ (x.nilai / x.bobot * 100)|persen(1, False) }}</td></tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot><tr><th scope="row">Jumlah</th><td>{{ iku_a.komponen|sum(attribute='bobot')|angka }}</td><td>{{ iku_a.komponen|sum(attribute='nilai')|angka(2) }}</td><td>-</td></tr></tfoot>
+    </table>
+  </figure>
+  {%- endif %}
+</section>
+{%- endif %}
+</section>
+
+{%- if d.kinerja_bidang %}
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="kinerja-bidang">
+  <h2>{{ ns.bab }}. Capaian Program dan Kegiatan</h2>
+  {{ n('kinerja-bidang') }}
+  {%- for b in d.kinerja_bidang %}
+  <section id="{{ b.id }}">
+    <h3>{{ ns.bab }}.{{ loop.index }} {{ b.bidang }}</h3>
+    <table data-sumber="kinerja_bidang[id={{ b.id }}].indikator">
+      <caption>{{ nomor() }} Capaian {{ b.bidang }} Tahun {{ tahun }}</caption>
+      <thead><tr><th scope="col">Indikator atau Kegiatan</th><th scope="col">Target</th><th scope="col">Realisasi</th><th scope="col">Keterangan</th></tr></thead>
+      <tbody>
+        {%- for x in b.indikator %}
+        <tr><td>{{ x.indikator }}{{ catatan_ref(x.catatan or []) }}</td><td>{{ isi(x.target) }}</td><td>{{ isi(x.realisasi) }}</td><td>{{ isi(x.keterangan) }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </section>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+{%- if ag %}
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="anggaran">
+  <h2>{{ ns.bab }}. Realisasi Anggaran</h2>
+  {{ n('anggaran') }}
+  {%- set ada_awal = ag.pagu_awal is defined %}
+  <figure id="grafik-anggaran" data-grafik="batang-horizontal" data-jalur="anggaran.program" data-sumbu-x="program" data-sumbu-y="realisasi" data-pembanding="pagu">
+    <table>
+      <caption>{{ nomor() }} Pagu dan Realisasi Anggaran per Program Tahun {{ tahun }}{{ catatan_ref(d.anggaran.catatan or []) }}</caption>
+      <thead>
+        <tr><th scope="col">Kode</th><th scope="col">Program</th>{% if ada_awal %}<th scope="col">Pagu Awal (Rp)</th>{% endif %}<th scope="col">Pagu Akhir (Rp)</th><th scope="col">Realisasi (Rp)</th><th scope="col">Realisasi (%)</th></tr>
+      </thead>
+      <tbody>
+        {%- for p in ag.program %}
+        <tr data-kelompok="{{ p.kelompok }}"><td>{{ p.kode }}</td><th scope="row">{{ p.program }}{{ catatan_ref(p.catatan or []) }}</th>{% if ada_awal %}<td>{{ p.pagu_awal|angka }}</td>{% endif %}<td>{{ p.pagu|angka }}</td><td>{{ p.realisasi|angka }}</td><td>{{ p.persen|persen(2, False) if p.persen is not none else '-' }}</td></tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="2">Jumlah{{ catatan_ref(d.anggaran.catatan_total or []) }}</th>{% if ada_awal %}<td>{{ ag.pagu_awal|angka }}</td>{% endif %}<td>{{ ag.pagu|angka }}</td><td>{{ ag.realisasi|angka }}</td><td>{{ ag.persen|persen(2, False) }}</td></tr>
+      </tfoot>
+    </table>
+    <figcaption>Posisi data: {{ d.anggaran.posisi }}.</figcaption>
+  </figure>
+  {%- if ag.pendapatan %}
+  <table id="tabel-pendapatan" data-sumber="anggaran.pendapatan">
+    <caption>{{ nomor() }} Target dan Realisasi Pendapatan Tahun {{ tahun }}</caption>
+    <thead><tr><th scope="col">Uraian</th><th scope="col">Target (Rp)</th><th scope="col">Realisasi (Rp)</th><th scope="col">Capaian</th></tr></thead>
+    <tbody><tr><th scope="row">{{ ag.pendapatan.uraian }}</th><td>{{ ag.pendapatan.target|angka }}</td><td>{{ ag.pendapatan.realisasi|angka }}</td><td>{{ ag.pendapatan.persen|persen(2, False) }}</td></tr></tbody>
+  </table>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{%- if d.kendala_dan_strategi %}
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="kendala">
+  <h2>{{ ns.bab }}. Kendala dan Strategi</h2>
+  {%- for x in d.kendala_dan_strategi %}
+  <section id="{{ x.id }}">
+    <h3>{{ ns.bab }}.{{ loop.index }} {{ x.judul }}</h3>
+    {{ blok(x.narasi) }}
+  </section>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+{%- if d.prestasi %}
+{% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
+<section id="prestasi">
+  <h2>{{ ns.bab }}. Prestasi dan Penghargaan</h2>
+  {{ n('prestasi') }}
+  <ul data-komponen="daftar-periksa">
+    {%- for x in d.prestasi %}
+    <li>{% if x.tahun %}{{ x.tahun }}: {% endif %}{{ x.prestasi }}{{ catatan_ref(x.catatan or []) }}.</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{% set ns.bab = ns.bab + 1 %}
+<section id="metodologi">
+  <h2>{{ ns.bab }}. Catatan Metodologi dan Sumber Data</h2>
+  <section id="metodologi-status">
+    <h3>{{ ns.bab }}.1 Status Data</h3>
+    {{ n('metodologi-status') }}
+  </section>
+  <section id="metodologi-catatan">
+    <h3>{{ ns.bab }}.2 Catatan Perhitungan</h3>
+    <dl id="catatan-metodologi" data-sumber="catatan_metodologi">
+      {%- for kode, c in d.catatan_metodologi.items() %}
+      <dt id="{{ kode }}">{{ kode }}. {{ c.judul }}</dt>
+      <dd>{{ teks(c.isi) }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+  <section id="metodologi-sumber">
+    <h3>{{ ns.bab }}.3 Dokumen Sumber Utama</h3>
+    <ul>
+      {%- for x in d.sumber_utama %}
+      <li>{{ x }}</li>
+      {%- endfor %}
+    </ul>
+    <p>Daftar lengkap berkas yang dibaca tersedia pada dokumen <code>docs/SUMBER-DATA.md</code> di repositori. Data dalam format JSON tersedia pada <a href="{{ url_for('publik.data_json', tahun=tahun) }}">/data/{{ tahun }}.json</a>.</p>
+  </section>
+</section>
+
+{% set ns.bab = ns.bab + 1 %}
+<section id="istilah">
+  <h2>{{ ns.bab }}. Daftar Istilah</h2>
+  <dl>
+    {%- for x in d.istilah %}
+    <dt>{{ x.istilah }}</dt><dd>{{ x.definisi }}</dd>
+    {%- endfor %}
+  </dl>
+</section>
+
+</article>
+</main>
+{% endblock %}
+{% block kaki %}<p>Konten disusun dari dokumen SAKIP {{ tahun }}. {% if pratinjau %}Draf diperbarui: {{ meta.diperbarui_pada|tanggal_wib }}.{% else %}Pembaruan terakhir: {{ meta.diterbitkan_pada|tanggal_wib }}.{% endif %}</p>{% endblock %}

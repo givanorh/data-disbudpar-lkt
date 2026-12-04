@@ -10,8 +10,13 @@ dengan angka sumber setelah admin memperbarui data.
 - kartu: kartu angka utama halaman laporan
 - sorotan: kartu ringkas untuk beranda
 - ringkasan_singkat: satu paragraf untuk kartu tahun di beranda
+
+Dokumen berformat tahunan ("format": "tahunan") dihitung oleh kinerja/tahunan.py.
 """
+from . import tahunan
 from .format import ROMAWI, angka, persen, rupiah, rupiah_singkat, triwulan
+
+FORMAT_TAHUNAN = "tahunan"
 
 
 def cari_iku(d, ident):
@@ -38,6 +43,8 @@ def _faktor(pct):
 
 
 def hitung(d):
+    if d.get("format") == FORMAT_TAHUNAN:
+        return tahunan.hitung(d)
     h = {"token": {}, "kartu": [], "sorotan": [], "ringkasan_singkat": None}
     if d.get("status") != "terisi":
         return h

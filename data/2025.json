@@ -1,15 +1,773 @@
 {
   "tahun": 2025,
-  "status": "belum diisi",
-  "posisi_data": null,
+  "status": "terisi",
+  "format": "tahunan",
+  "posisi_data": "Akhir tahun anggaran 2025 (LAKIP 2025 dan Monev Triwulan IV 2025)",
+  "posisi_tw": 4,
   "instansi": "Dinas Kebudayaan dan Pariwisata Kabupaten Langkat",
-  "catatan_pengisian": "Isi mengikuti skema data/2026.json (lihat docs/SKEMA-DATA.md). Bahan awal tersedia di data/bahan-awal-2023-2025.json. Ubah status menjadi 'terisi' setelah angka diverifikasi, lalu jalankan scripts/validasi.py.",
-  "iku": [],
-  "kinerja_bidang": [],
-  "anggaran": {},
-  "rencana_aksi_kegiatan": [],
-  "tindak_lanjut_lhe": {},
-  "kendala_dan_strategi": [],
-  "prestasi": [],
-  "catatan_metodologi": {}
+  "dasar_perencanaan": {
+    "rpjmd": "RPJMD Kabupaten Langkat 2025-2029",
+    "renstra": "Renstra Dinas Kebudayaan dan Pariwisata 2025-2026 (PK murni) dan Renstra 2025-2029 (PK perubahan)",
+    "perjanjian_kinerja": "Perjanjian Kinerja Kepala Dinas dengan Bupati Langkat Tahun 2025, versi murni dan versi perubahan pasca RPJMD 2025-2029",
+    "sasaran": [
+      "Meningkatkan Kunjungan Pariwisata Langkat",
+      "Melestarikan Cagar Budaya dan Objek Pemajuan Kebudayaan",
+      "Meningkatnya Akuntabilitas Kinerja Perangkat Daerah"
+    ]
+  },
+  "iku": [
+    {
+      "id": "kunjungan",
+      "sasaran": "Meningkatkan Kunjungan Pariwisata Langkat",
+      "indikator": "Persentase Pertumbuhan Kunjungan Wisatawan",
+      "satuan": "persen",
+      "formula": "(jumlah kunjungan tahun N - jumlah kunjungan tahun N-1) / jumlah kunjungan tahun N-1 x 100%; jumlah kunjungan dihitung dari tiket masuk objek wisata yang terjual",
+      "target_pk_murni": "2%",
+      "target": "2%",
+      "target_nilai": 2,
+      "realisasi": "31,7%",
+      "realisasi_nilai": 31.7,
+      "capaian_tertulis": "129%",
+      "triwulan": [
+        {
+          "tw": 1,
+          "kunjungan": 63957,
+          "target": 40000
+        },
+        {
+          "tw": 2,
+          "kunjungan": 115911,
+          "target": 70000
+        },
+        {
+          "tw": 3,
+          "kunjungan": 65145,
+          "target": 60000
+        },
+        {
+          "tw": 4,
+          "kunjungan": 29658,
+          "target": 42568
+        }
+      ],
+      "catatan": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "budaya",
+      "sasaran": "Melestarikan Cagar Budaya dan Objek Pemajuan Kebudayaan",
+      "indikator": "Persentase Cagar Budaya yang Ditetapkan dan Jumlah Jenis Objek Pemajuan Kebudayaan yang Dilestarikan",
+      "satuan": "objek",
+      "formula": "Jumlah cagar budaya yang ditetapkan ditambah jumlah OPK yang dilestarikan",
+      "target_pk_murni": "71 objek",
+      "target": "50 objek",
+      "target_nilai": 50,
+      "realisasi": "72 objek",
+      "realisasi_nilai": 72,
+      "capaian_tertulis": "101%",
+      "rincian": {
+        "cagar_budaya": 25,
+        "opk": 47
+      },
+      "label": "cagar budaya dan OPK",
+      "catatan": [
+        "M3"
+      ]
+    },
+    {
+      "id": "akip",
+      "sasaran": "Meningkatnya Akuntabilitas Kinerja Perangkat Daerah",
+      "indikator": "Nilai Evaluasi Implementasi AKIP",
+      "satuan": "predikat",
+      "formula": "Nilai hasil evaluasi implementasi SAKIP oleh Inspektorat Kabupaten Langkat dengan bobot komponen perencanaan kinerja 30, pengukuran kinerja 30, pelaporan kinerja 15, dan evaluasi akuntabilitas kinerja internal 25",
+      "target_pk_murni": "BB (70-79,99)",
+      "target": "BB (70-79,99)",
+      "realisasi": "BB (70,30)",
+      "realisasi_nilai": 70.3,
+      "predikat": "BB",
+      "capaian_tertulis": "87%",
+      "realisasi_sebelumnya": {
+        "tahun": 2024,
+        "skor": 70.06,
+        "predikat": "BB"
+      },
+      "pembanding": "Rata-rata nilai AKIP perangkat daerah Kabupaten Langkat 65,16",
+      "komponen": [
+        {
+          "komponen": "Perencanaan Kinerja",
+          "bobot": 30,
+          "nilai": 22.2
+        },
+        {
+          "komponen": "Pengukuran Kinerja",
+          "bobot": 30,
+          "nilai": 24.6
+        },
+        {
+          "komponen": "Pelaporan Kinerja",
+          "bobot": 15,
+          "nilai": 10.5
+        },
+        {
+          "komponen": "Evaluasi Akuntabilitas Kinerja Internal",
+          "bobot": 25,
+          "nilai": 13.0
+        }
+      ],
+      "catatan": [
+        "M4"
+      ]
+    }
+  ],
+  "kunjungan_tahunan": [
+    {
+      "tahun": 2020,
+      "wisnus": 104776,
+      "wisman": 4528,
+      "jumlah": 109304
+    },
+    {
+      "tahun": 2021,
+      "wisnus": 35658,
+      "wisman": 0,
+      "jumlah": 35658
+    },
+    {
+      "tahun": 2022,
+      "wisnus": 70070,
+      "wisman": 6444,
+      "jumlah": 76514
+    },
+    {
+      "tahun": 2023,
+      "wisnus": 107514,
+      "wisman": 22486,
+      "jumlah": 130000
+    },
+    {
+      "tahun": 2024,
+      "wisnus": 185871,
+      "wisman": 22529,
+      "jumlah": 208400
+    },
+    {
+      "tahun": 2025,
+      "wisnus": 253203,
+      "wisman": 21468,
+      "jumlah": 274671
+    }
+  ],
+  "kunjungan_destinasi": [
+    {
+      "destinasi": "Tangkahan",
+      "wisnus": 120271,
+      "wisman": 3929,
+      "jumlah": 124200
+    },
+    {
+      "destinasi": "Bukit Lawang",
+      "wisnus": 28792,
+      "wisman": 17008,
+      "jumlah": 45800
+    },
+    {
+      "destinasi": "Pamah View",
+      "wisnus": 24010,
+      "wisman": 0,
+      "jumlah": 24010
+    },
+    {
+      "destinasi": "Taman Wisata Syariah Pamah Simelir",
+      "wisnus": 15500,
+      "wisman": 500,
+      "jumlah": 16000
+    },
+    {
+      "destinasi": "Pamah Simelir Cottage",
+      "wisnus": 12740,
+      "wisman": 0,
+      "jumlah": 12740
+    },
+    {
+      "destinasi": "Karona Sakti Pamah Simelir",
+      "wisnus": 10800,
+      "wisman": 0,
+      "jumlah": 10800
+    },
+    {
+      "destinasi": "Pangkal Namu Sira-sira",
+      "wisnus": 9000,
+      "wisman": 0,
+      "jumlah": 9000
+    },
+    {
+      "destinasi": "Svarga Simelir",
+      "wisnus": 7700,
+      "wisman": 31,
+      "jumlah": 7731
+    },
+    {
+      "destinasi": "Rudang Mayang",
+      "wisnus": 7100,
+      "wisman": 0,
+      "jumlah": 7100
+    },
+    {
+      "destinasi": "Florida",
+      "wisnus": 6500,
+      "wisman": 0,
+      "jumlah": 6500
+    },
+    {
+      "destinasi": "Karo Indah",
+      "wisnus": 5300,
+      "wisman": 0,
+      "jumlah": 5300
+    },
+    {
+      "destinasi": "Rumah Ladang Pamah Simelir",
+      "wisnus": 4390,
+      "wisman": 0,
+      "jumlah": 4390
+    },
+    {
+      "destinasi": "Museum",
+      "wisnus": 500,
+      "wisman": 0,
+      "jumlah": 500
+    },
+    {
+      "destinasi": "PJ",
+      "wisnus": 500,
+      "wisman": 0,
+      "jumlah": 500
+    },
+    {
+      "destinasi": "Rumah Galuh",
+      "wisnus": 100,
+      "wisman": 0,
+      "jumlah": 100
+    },
+    {
+      "destinasi": "Batu Katak",
+      "wisnus": 0,
+      "wisman": 0,
+      "jumlah": 0
+    },
+    {
+      "destinasi": "Pantai Sentabi",
+      "wisnus": 0,
+      "wisman": 0,
+      "jumlah": 0
+    },
+    {
+      "destinasi": "Telaga Asri",
+      "wisnus": 0,
+      "wisman": 0,
+      "jumlah": 0
+    }
+  ],
+  "cagar_budaya": [
+    {
+      "nama": "Masjid Azizi",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Komplek Makam Kesultanan Langkat",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Gedung Kerapatan Sultan Langkat/Museum Daerah Kabupaten Langkat",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Madrasah (Maktab) Al-Aziziyah Jam'iyah Mahmudiyah",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Makam Raja Ahmad",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Masjid Raya Stabat",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Masjid Raya Kejuruan Selesai",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Makam Tuan Guru Besilam",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Ulu Balang",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Rumah Pengulu Bale",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Rumah Datuk Pulau Kampai",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Pesanggrahan Sultan Siak",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Sumur Minyak Telaga Tunggal I",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Kolam Kesultanan Langkat",
+      "kategori": "Struktur Cagar Budaya"
+    },
+    {
+      "nama": "Buli-buli/Kamcheng",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Mangkuk Keramik Bertutup Logo KPM Oude Kom Met Deksel in Porselein",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Mangkuk Keramik Bertutup Logo Liberty J&G Meakin England",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Piring Lebar Logo Dove Bisto England",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Piring Logo HM DA",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Piring Saji Logo Gretha Geschulzt",
+      "kategori": "Benda Cagar Budaya"
+    },
+    {
+      "nama": "Situs Bukit Kerang Desa Baru Pasar VIII",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Situs Bukit Kerang Paya Rengas Dusun V Hinai",
+      "kategori": "Situs Cagar Budaya"
+    },
+    {
+      "nama": "Makam Wan Sopan",
+      "kategori": "Struktur Cagar Budaya"
+    },
+    {
+      "nama": "Kantor Pos Tanjung Pura",
+      "kategori": "Bangunan Cagar Budaya"
+    },
+    {
+      "nama": "Kawasan Masjid Azizi",
+      "kategori": "Kawasan Cagar Budaya"
+    }
+  ],
+  "opk_dilestarikan": [
+    {
+      "nama": "14 tarian dari 14 etnis",
+      "jumlah_objek": 14
+    },
+    {
+      "nama": "14 pakaian adat dari 14 etnis",
+      "jumlah_objek": 14
+    },
+    {
+      "nama": "Berpantun",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Berpuisi T. Amir Hamzah",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tari Dulang",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tari Persembahan/Tepak Sirih",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Munajat Besilam",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Berbahasa Melayu",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Halua",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tepung Tawar",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Berahoi",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Makan hadap-hadapan",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tari Inai",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tradisi Malam Berinai",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Hanyut Lancang",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Berdongeng",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tradisi Jamu Laut",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Haul Tuan Guru Besilam",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Alat musik Marhaban",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tari Seri Langkat",
+      "jumlah_objek": 1
+    },
+    {
+      "nama": "Tradisi Tolak Bala",
+      "jumlah_objek": 1
+    }
+  ],
+  "kinerja_bidang": [
+    {
+      "id": "bidang-destinasi",
+      "bidang": "Bidang Destinasi, Sumber Daya dan Kelembagaan",
+      "indikator": [
+        {
+          "indikator": "Jumlah kunjungan wisatawan",
+          "target": "212.568 orang",
+          "realisasi": "274.671 orang",
+          "keterangan": "Target per triwulan 40.000, 70.000, 60.000, dan 42.568 orang."
+        },
+        {
+          "indikator": "Tenaga pariwisata yang terlatih",
+          "target": "70 orang",
+          "realisasi": "70 orang",
+          "keterangan": "Pelatihan Tata Kelola Kelompok Sadar Wisata (Pokdarwis) pada 23 Juni 2025 di Aula Gedung PKK Kabupaten Langkat, Stabat, bagi kepala desa dan pengurus Pokdarwis desa wisata."
+        },
+        {
+          "indikator": "Desa wisata yang berkembang",
+          "target": "3 desa",
+          "realisasi": "3 desa",
+          "keterangan": "Desa Wisata Perkebunan Bukit Lawang, Timbang Jaya, dan Timbang Lawan ditetapkan melalui Surat Keputusan Kepala Dinas."
+        },
+        {
+          "indikator": "Jumlah kamar yang tercatat",
+          "target": "10 kamar",
+          "realisasi": "14 kamar",
+          "keterangan": "Kamar di Objek Wisata Pamah View, Kecamatan Sei Bingai."
+        },
+        {
+          "indikator": "Masterplan Ekowisata Tangkahan",
+          "target": "1 dokumen",
+          "realisasi": "Finalisasi pada TW III",
+          "keterangan": "Disusun bersama Pusat Unggulan IPTEK Pariwisata Berkelanjutan Universitas Sumatera Utara melalui FGD awal dan FGD akhir."
+        },
+        {
+          "indikator": "Sarana dan prasarana destinasi wisata",
+          "target": "Life jacket, tenda, plang Sapta Pesona, gazebo, lampu LED",
+          "realisasi": "36 life jacket, 20 tenda, 6 plang Sapta Pesona, 2 gazebo, 25 lampu LED",
+          "keterangan": "Pada TW III ditambah 10 plang imbauan, kanopi musala dan sambungan listrik pusat informasi wisata (Tourist Information Center) di Ekowisata Tangkahan, serta pemeliharaan taman di Bukit Lawang."
+        }
+      ]
+    },
+    {
+      "id": "bidang-pemasaran",
+      "bidang": "Bidang Pemasaran, Acara dan Industri Ekonomi Kreatif",
+      "indikator": [
+        {
+          "indikator": "Sistem informasi pariwisata yang dapat diakses",
+          "target": "6 kanal",
+          "realisasi": "6 kanal",
+          "keterangan": "Dua akun Instagram, Facebook, YouTube, situs web Disbudpar, dan TikTok."
+        },
+        {
+          "indikator": "Konten promosi yang dipublikasikan",
+          "target": "40 konten (10 per triwulan)",
+          "realisasi": "40 konten",
+          "keterangan": "Promosi wisata, ekonomi kreatif, dan kebudayaan di media sosial resmi Disbudpar."
+        },
+        {
+          "indikator": "Event promosi pemasaran",
+          "target": "10 event (3, 3, 2, 2)",
+          "realisasi": "10 event",
+          "keterangan": "Antara lain Hari Jadi Kabupaten Langkat ke-275, Inacraft 2025, Melayu Serumpun, Gerakan Wisata Bersih di Sei Bingai dan Bukit Lawang, lomba konten HUT RI ke-80, serta Sumut Fashion and Beauty 2025."
+        },
+        {
+          "indikator": "Pelaku ekonomi kreatif yang memiliki produk unggulan",
+          "target": "30 pelaku (8, 8, 7, 7)",
+          "realisasi": "30 pelaku",
+          "keterangan": "Penambahan data pelaku pada setiap triwulan sesuai target."
+        },
+        {
+          "indikator": "Pameran yang diikuti",
+          "target": "2 pameran",
+          "realisasi": "2 pameran",
+          "keterangan": "Pameran Dekranasda pada Hari Jadi Kabupaten Langkat ke-275 dan Inacraft 2025."
+        }
+      ]
+    },
+    {
+      "id": "bidang-kebudayaan",
+      "bidang": "Bidang Kebudayaan",
+      "indikator": [
+        {
+          "indikator": "Cagar budaya yang ditetapkan",
+          "target": "-",
+          "realisasi": "25 objek",
+          "keterangan": "Keputusan Bupati Langkat tanggal 30 Januari 2025 berdasarkan rekomendasi TACB."
+        },
+        {
+          "indikator": "OPK yang dimanfaatkan melalui penampilan dan kajian",
+          "target": "-",
+          "realisasi": "14 OPK pada Hari Jadi Kabupaten Langkat, 9 objek tradisi pada PRSU 2025, 1 objek tradisi Suluh Maryam, dan kajian Tradisi Tolak Bala",
+          "keterangan": "Kajian Tradisi Tolak Bala dan penampilan kesenian tambahan dilaksanakan pada TW IV melalui P-APBD."
+        },
+        {
+          "indikator": "Sarana dan prasarana museum",
+          "target": "1 unit",
+          "realisasi": "1 unit",
+          "keterangan": "Penyediaan dan pemeliharaan sarana prasarana Museum Daerah."
+        }
+      ]
+    }
+  ],
+  "anggaran": {
+    "posisi": "Realisasi per 31 Desember 2025 (LAKIP 2025)",
+    "program": [
+      {
+        "kode": "3.26.02",
+        "program": "Program Peningkatan Daya Tarik Destinasi Pariwisata",
+        "kelompok": "pariwisata",
+        "pagu": 496797300,
+        "realisasi": 490214950,
+        "catatan": []
+      },
+      {
+        "kode": "3.26.03",
+        "program": "Program Pemasaran Pariwisata",
+        "kelompok": "pariwisata",
+        "pagu": 1100168300,
+        "realisasi": 963882271,
+        "catatan": []
+      },
+      {
+        "kode": "3.26.05",
+        "program": "Program Pengembangan Sumber Daya Pariwisata dan Ekonomi Kreatif",
+        "kelompok": "pariwisata",
+        "pagu": 465975800,
+        "realisasi": 419709332,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.02",
+        "program": "Program Pengembangan Kebudayaan",
+        "kelompok": "kebudayaan",
+        "pagu": 854736550,
+        "realisasi": 825188072,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.03",
+        "program": "Program Pengembangan Kesenian Tradisional",
+        "kelompok": "kebudayaan",
+        "pagu": 43811500,
+        "realisasi": 43811500,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.05",
+        "program": "Program Pelestarian dan Pengelolaan Cagar Budaya",
+        "kelompok": "kebudayaan",
+        "pagu": 27473250,
+        "realisasi": 27473250,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.06",
+        "program": "Program Pengelolaan Permuseuman",
+        "kelompok": "kebudayaan",
+        "pagu": 750000000,
+        "realisasi": 739400000,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.01",
+        "program": "Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota",
+        "kelompok": "penunjang",
+        "pagu": 5388318706,
+        "realisasi": 5069381678,
+        "catatan": []
+      }
+    ],
+    "catatan": [
+      "M5"
+    ]
+  },
+  "kendala_dan_strategi": [
+    {
+      "id": "kendala-pariwisata",
+      "judul": "Pariwisata",
+      "kendala": "Belum tersedia transportasi umum yang menghubungkan antardestinasi, dan kesadaran pengunjung serta pengelola dalam mengelola sampah di destinasi wisata alam masih rendah.",
+      "strategi": [
+        "Peningkatan aksesibilitas dan amenitas seperti gazebo, toilet standar pariwisata, dan pusat informasi",
+        "Pelatihan pelayanan prima bagi pelaku usaha, pemandu wisata, dan Pokdarwis",
+        "Promosi melalui media sosial, pameran, festival budaya, dan kolaborasi dengan pemengaruh",
+        "Pengembangan materi promosi berupa brosur, video, dan situs web"
+      ],
+      "narasi": "Konektivitas antardestinasi dan pengelolaan sampah menjadi kendala utama sektor pariwisata. Disbudpar menanganinya melalui peningkatan aksesibilitas dan amenitas destinasi, pelatihan pelayanan prima bagi pelaku usaha, pemandu wisata, dan Pokdarwis, serta promosi terpadu melalui media sosial, pameran, festival, dan materi promosi."
+    },
+    {
+      "id": "kendala-kebudayaan",
+      "judul": "Kebudayaan",
+      "kendala": "Banyak bangunan cagar budaya merupakan milik pribadi atau ahli waris, tenaga kurator, arkeolog, dan ahli konservasi bersertifikat yang menetap di daerah masih terbatas, dan minat generasi muda terhadap seni tradisional menurun.",
+      "strategi": [
+        "Inventarisasi ODCB dan pendaftaran ke Sistem Registrasi Nasional",
+        "Pemeliharaan dan restorasi situs bersejarah sesuai kaidah pelestarian",
+        "Pembinaan sanggar seni dan penyediaan ruang tampil bagi pelaku seni tradisional",
+        "Advokasi dan pendampingan bagi pemilik atau ahli waris bangunan cagar budaya"
+      ],
+      "narasi": "Status kepemilikan bangunan cagar budaya, keterbatasan tenaga ahli pelestarian, dan menurunnya minat generasi muda terhadap seni tradisional menjadi kendala sektor kebudayaan. Disbudpar melanjutkan inventarisasi ODCB, pemeliharaan situs sesuai kaidah pelestarian, pembinaan sanggar, serta pendampingan bagi pemilik bangunan cagar budaya."
+    },
+    {
+      "id": "kendala-akuntabilitas",
+      "judul": "Akuntabilitas Kinerja",
+      "kendala": "Pemahaman aparatur mengenai penyusunan indikator kinerja yang terukur dan pelaporan berbasis kinerja belum merata.",
+      "strategi": [
+        "Penyusunan Renstra dan Renja dengan indikator kinerja yang jelas",
+        "Evaluasi berkala agar nilai AKIP tetap di atas rata-rata Kabupaten Langkat"
+      ],
+      "narasi": "Pemahaman aparatur tentang indikator terukur dan pelaporan berbasis kinerja masih perlu diratakan. Disbudpar memperkuat kualitas indikator dalam Renstra dan Renja serta melakukan evaluasi berkala untuk mempertahankan predikat BB."
+    }
+  ],
+  "prestasi": [
+    {
+      "tahun": 2025,
+      "prestasi": "Halua Langkat ditetapkan sebagai Warisan Budaya Takbenda Indonesia asal Sumatera Utara"
+    }
+  ],
+  "catatan_metodologi": {
+    "M1": {
+      "judul": "Pertumbuhan kunjungan",
+      "isi": "LAKIP 2025 mencantumkan pertumbuhan 31,7%. Hitung ulang dari tabel kunjungan menghasilkan (274.671 - 208.400) / 208.400 x 100% = 31,80%. Selisih 0,10 poin berasal dari penulisan angka pada LAKIP. Halaman ini menampilkan angka LAKIP sebagai realisasi resmi dan hasil hitung ulang sebagai pembanding."
+    },
+    "M2": {
+      "judul": "Capaian kunjungan",
+      "isi": "LAKIP menghitung capaian dari jumlah orang. Target 2% setara 208.400 x 1,02 = 212.568 orang, sehingga capaian = 274.671 / 212.568 x 100% = 129,22% (tertulis 129%). Target triwulan pada Monev TW IV (40.000 + 70.000 + 60.000 + 42.568) berjumlah 212.568 orang, sama dengan target tahunan."
+    },
+    "M3": {
+      "judul": "Target cagar budaya dan OPK",
+      "isi": "PK murni menetapkan target 71 objek, sedangkan PK perubahan menetapkan 50 objek. Realisasi 72 objek terdiri atas 25 cagar budaya dan 47 OPK. Terhadap PK perubahan, capaian = 72 / 50 x 100% = 144%, sama dengan tabel perbandingan berbasis Renstra 2025-2029 dalam LAKIP. Ikhtisar LAKIP menulis 101%, yang sesuai dengan target PK murni (72 / 71 x 100% = 101,41%)."
+    },
+    "M4": {
+      "judul": "Capaian nilai AKIP",
+      "isi": "Target berupa rentang predikat BB (70-79,99). Skor 70,30 berada dalam rentang tersebut sehingga target predikat tercapai. Angka 87% pada LAKIP membandingkan skor dengan batas atas rentang (70,30 / 79,99 x 100% = 87,89%). Nilai komponen bersumber dari Bahan Paparan Evaluasi SAKIP 2026 kolom nilai 2025: 22,2 + 24,6 + 10,5 + 13,0 = 70,3."
+    },
+    "M5": {
+      "judul": "Pagu dan realisasi anggaran",
+      "isi": "Jumlah pagu delapan program Rp9.127.281.406 dan realisasi Rp8.579.061.053, sama dengan tabel perbandingan anggaran LAKIP. Persentase hitung ulang 93,99% (tertulis 94%). Ikhtisar eksekutif LAKIP menulis kedua angka dalam urutan terbalik; halaman ini mengikuti tabel realisasi anggaran."
+    }
+  },
+  "sumber_utama": [
+    "LAKIP Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun 2025 (ditandatangani 1 Maret 2026), termasuk Perjanjian Kinerja murni dan perubahan pada lampiran.",
+    "Monitoring dan Evaluasi Kinerja Disbudpar 2025 Triwulan IV (Renaksi terbaru).",
+    "Bahan Paparan Evaluasi SAKIP 2026 (nilai komponen AKIP tahun 2025)."
+  ],
+  "istilah": [
+    {
+      "istilah": "Cagar Budaya",
+      "definisi": "Warisan budaya bersifat kebendaan berupa benda, bangunan, struktur, situs, atau kawasan yang ditetapkan melalui penetapan pemerintah daerah berdasarkan rekomendasi Tim Ahli Cagar Budaya."
+    },
+    {
+      "istilah": "Capaian Kinerja",
+      "definisi": "Perbandingan realisasi terhadap target dalam persen. Untuk indikator pertumbuhan kunjungan, LAKIP Disbudpar membandingkan jumlah kunjungan tahun berjalan dengan jumlah kunjungan tahun sebelumnya yang dinaikkan sebesar persentase target."
+    },
+    {
+      "istilah": "Kelompok Sadar Wisata (Pokdarwis)",
+      "definisi": "Kelompok masyarakat di desa wisata atau sekitar destinasi yang menggerakkan pengelolaan pariwisata dan penerapan Sapta Pesona."
+    },
+    {
+      "istilah": "Laporan Akuntabilitas Kinerja Instansi Pemerintah (LAKIP)",
+      "definisi": "Laporan tahunan perangkat daerah yang membandingkan realisasi dengan target Perjanjian Kinerja, disertai analisis capaian dan realisasi anggaran."
+    },
+    {
+      "istilah": "Monitoring dan Evaluasi (Monev)",
+      "definisi": "Laporan triwulanan yang membandingkan rencana aksi dengan capaian kinerja, capaian program atau kegiatan, dan realisasi anggaran."
+    },
+    {
+      "istilah": "Objek Diduga Cagar Budaya (ODCB)",
+      "definisi": "Objek yang telah diinventarisasi dan memiliki potensi untuk ditetapkan sebagai cagar budaya; di Kabupaten Langkat tercatat 133 objek."
+    },
+    {
+      "istilah": "Objek Pemajuan Kebudayaan (OPK)",
+      "definisi": "Sepuluh kelompok objek menurut Undang-Undang Nomor 5 Tahun 2017: tradisi lisan, manuskrip, adat istiadat, ritus, pengetahuan tradisional, teknologi tradisional, seni, bahasa, permainan rakyat, dan olahraga tradisional."
+    },
+    {
+      "istilah": "Perjanjian Kinerja (PK)",
+      "definisi": "Dokumen kesepakatan target kinerja tahunan antara pimpinan perangkat daerah dan atasannya, disertai pagu anggaran per program."
+    },
+    {
+      "istilah": "Predikat BB",
+      "definisi": "Kategori hasil evaluasi AKIP untuk nilai 70 sampai 79,99, yang menunjukkan akuntabilitas kinerja sangat baik."
+    },
+    {
+      "istilah": "Sapta Pesona",
+      "definisi": "Tujuh unsur kualitas destinasi: aman, tertib, bersih, sejuk, indah, ramah, dan kenangan."
+    },
+    {
+      "istilah": "Tim Ahli Cagar Budaya (TACB)",
+      "definisi": "Tim bersertifikat yang memberikan rekomendasi penetapan cagar budaya kepada kepala daerah."
+    },
+    {
+      "istilah": "Warisan Budaya Takbenda (WBTb) Indonesia",
+      "definisi": "Penetapan oleh kementerian yang membidangi kebudayaan atas praktik, ekspresi, pengetahuan, dan keterampilan budaya yang diwariskan dan dilestarikan masyarakat."
+    },
+    {
+      "istilah": "Wisnus dan Wisman",
+      "definisi": "Wisatawan nusantara (domestik) dan wisatawan mancanegara."
+    }
+  ],
+  "narasi": {
+    "pengantar": "Halaman ini menyajikan capaian kinerja Dinas Kebudayaan dan Pariwisata (Disbudpar) Kabupaten Langkat Tahun 2025 dalam kerangka Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP). Capaian diukur melalui Indikator Kinerja Utama (IKU) dalam Perjanjian Kinerja (PK) Kepala Dinas dengan Bupati Langkat, yang mengacu pada Rencana Pembangunan Jangka Menengah Daerah (RPJMD) Kabupaten Langkat 2025-2029 dan Rencana Strategis (Renstra) Disbudpar. Data bersumber dari Laporan Akuntabilitas Kinerja Instansi Pemerintah (LAKIP) Disbudpar 2025 dan laporan Monitoring dan Evaluasi (Monev) Triwulan (TW) IV 2025, mencakup kunjungan wisatawan, pelestarian Cagar Budaya (CB) dan Objek Pemajuan Kebudayaan (OPK), nilai evaluasi Akuntabilitas Kinerja Instansi Pemerintah (AKIP), serta realisasi anggaran.\n\nPerbedaan angka antardokumen dan cara perhitungan dijelaskan pada bagian [Catatan Metodologi](#metodologi). Istilah teknis dijelaskan pada bagian [Daftar Istilah](#istilah).",
+    "ringkasan": "Pada Tahun 2025, ketiga IKU Disbudpar mencapai target. Kunjungan wisatawan berjumlah [[kunjungan_jumlah]] orang, tumbuh [[pertumbuhan_hitung]] dari [[kunjungan_tahun_lalu]] orang pada tahun [[tahun_lalu]], dan melampaui target kunjungan sebesar [[target_kunjungan_jumlah]] orang. Jumlah CB yang ditetapkan dan OPK yang dilestarikan mencapai [[budaya_realisasi]] objek dari target [[budaya_target]] objek. Nilai AKIP sebesar [[akip_skor]] dengan predikat [[akip_predikat]] berada dalam rentang target. Realisasi anggaran delapan program mencapai [[anggaran_realisasi]] atau [[anggaran_persen]] dari pagu [[anggaran_pagu]].",
+    "kerangka": "PK 2025 disusun dalam dua versi. PK murni mengacu pada Renstra 2025-2026, sedangkan PK perubahan disesuaikan dengan Renstra 2025-2029 yang berdasar pada RPJMD 2025-2029. Ketiga sasaran strategis tidak berubah, yaitu meningkatkan kunjungan pariwisata Langkat, melestarikan CB dan OPK, serta meningkatkan akuntabilitas kinerja perangkat daerah. Perubahan terdapat pada sasaran kedua: PK murni menggunakan jumlah CB yang ditetapkan dan OPK yang dilestarikan dengan target 71 objek, sedangkan PK perubahan memisahkannya menjadi persentase CB yang ditetapkan dan jumlah jenis OPK yang dilestarikan dengan target 50 objek.",
+    "iku-kunjungan": "Jumlah kunjungan dihimpun dari data kunjungan per objek wisata. Pada Tahun [[tahun]] tercatat [[kunjungan_jumlah]] orang, terdiri atas [[kunjungan_wisnus]] wisatawan nusantara (wisnus) dan [[kunjungan_wisman]] wisatawan mancanegara (wisman) atau [[porsi_wisman]] dari total kunjungan. Pertumbuhan dihitung dengan rumus ([[kunjungan_jumlah]] - [[kunjungan_tahun_lalu]]) / [[kunjungan_tahun_lalu]] x 100% = [[pertumbuhan_hitung]], sedangkan LAKIP 2025 mencantumkan 31,7%.\n\nTarget pertumbuhan [[target_kunjungan_pct]] setara [[kunjungan_tahun_lalu]] x [[target_faktor]] = [[target_kunjungan_jumlah]] orang. Capaian kinerja dihitung sebagai [[kunjungan_jumlah]] / [[target_kunjungan_jumlah]] x 100% = [[capaian_kunjungan_hitung]].",
+    "iku-kunjungan-triwulan": "Monev TW IV 2025 membagi target tahunan [[target_kunjungan_jumlah]] orang ke dalam empat triwulan. Kunjungan tertinggi terjadi pada [[tw_tertinggi_label]] sebesar [[tw_tertinggi_jumlah]] orang. Kunjungan melampaui target pada [[tw_melampaui]] dari empat triwulan, sedangkan [[tw_terendah_label]] mencatat [[tw_terendah_jumlah]] orang atau [[tw_terendah_capaian]] dari target triwulannya.",
+    "iku-kunjungan-destinasi": "Kunjungan terkonsentrasi pada dua destinasi. [[destinasi_1]] mencatat [[destinasi_1_jumlah]] orang dan [[destinasi_2]] mencatat [[destinasi_2_jumlah]] orang, sehingga keduanya menyumbang [[destinasi_porsi_dua]] dari total kunjungan. [[destinasi_wisman]] menerima [[destinasi_wisman_jumlah]] wisman atau [[destinasi_wisman_porsi]] dari seluruh wisman.",
+    "iku-budaya": "Realisasi sasaran kedua berjumlah [[budaya_realisasi]] objek, terdiri atas [[budaya_cb]] CB dan [[budaya_opk]] OPK. Seluruh CB ditetapkan melalui Keputusan Bupati Langkat tanggal 30 Januari 2025 berdasarkan rekomendasi Tim Ahli Cagar Budaya (TACB) dan meliputi kategori bangunan, situs, struktur, benda, dan kawasan. OPK yang dilestarikan terdiri atas 14 tarian dari 14 etnis, 14 pakaian adat dari 14 etnis, dan 19 OPK lain berupa tarian, tradisi lisan, ritus, dan pengetahuan tradisional. Terhadap target PK perubahan, capaian kinerja dihitung sebagai [[budaya_realisasi]] / [[budaya_target]] x 100% = [[budaya_capaian_hitung]].",
+    "iku-akip": "Inspektorat Kabupaten Langkat menilai implementasi SAKIP Disbudpar Tahun 2025 dengan skor [[akip_skor]] dan predikat [[akip_predikat]], naik [[akip_kenaikan]] poin dari [[akip_skor_sebelumnya]] pada tahun [[tahun_lalu]]. Skor ini berada dalam rentang target BB (70-79,99) dan di atas rata-rata perangkat daerah Kabupaten Langkat sebesar 65,16. Komponen dengan rasio nilai terhadap bobot tertinggi adalah [[akip_komponen_tertinggi]] ([[akip_komponen_tertinggi_persen]]), sedangkan rasio terendah terdapat pada [[akip_komponen_terendah]] ([[akip_komponen_terendah_persen]]).",
+    "kinerja-bidang": "Capaian program dan kegiatan berikut bersumber dari Monev TW IV 2025 dan uraian LAKIP 2025. Seluruh target kuantitatif pada tabel berikut terpenuhi pada akhir tahun, dan Masterplan Ekowisata Tangkahan memasuki tahap finalisasi pada TW III.",
+    "anggaran": "Pagu delapan program Disbudpar Tahun 2025 berjumlah [[anggaran_pagu]] dengan realisasi [[anggaran_realisasi]] atau [[anggaran_persen]]. Program penunjang urusan pemerintahan daerah memperoleh [[porsi_penunjang]] dari total pagu. Program urusan pariwisata memiliki pagu [[pariwisata_pagu]] dengan realisasi [[pariwisata_persen]], sedangkan program urusan kebudayaan memiliki pagu [[kebudayaan_pagu]] dengan realisasi [[kebudayaan_persen]]. Realisasi terendah terdapat pada [[program_terendah]] sebesar [[program_terendah_persen]].",
+    "prestasi": "Penetapan berikut memperkuat posisi OPK Langkat dalam daftar warisan budaya nasional.",
+    "metodologi-status": "Seluruh angka merupakan posisi akhir tahun anggaran 2025. Capaian IKU bersumber dari LAKIP Disbudpar 2025 yang ditandatangani pada 1 Maret 2026, capaian kegiatan bersumber dari Monev TW IV 2025, dan nilai komponen AKIP bersumber dari Bahan Paparan Evaluasi SAKIP 2026. Kolom hitung ulang pada tabel IKU menggunakan rumus yang dijelaskan pada catatan berikut."
+  }
 }

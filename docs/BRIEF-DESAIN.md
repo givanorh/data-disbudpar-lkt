@@ -6,7 +6,7 @@ Dokumen ini berisi kebutuhan tampilan dari pemilik proyek. Keputusan visual (war
 
 1. Keluaran akhir berupa infografik yang indah dengan gaya desain macOS.
 2. Setiap infografik disertai penjelasan tertulis yang sudah tersedia di HTML.
-3. Situs menampilkan Tahun 2026 dan menyediakan ruang untuk Tahun 2023, 2024, dan 2025.
+3. Situs menampilkan Tahun 2026 (posisi triwulan) dan Tahun 2023, 2024, 2025 (laporan tahunan).
 
 ## 2. Halaman yang perlu didesain
 
@@ -15,8 +15,9 @@ Situs kini dirender server (lihat `docs/ARSITEKTUR.md`). Struktur HTML, `id`, da
 | Halaman | Template | URL | Isi utama |
 |---|---|---|---|
 | Beranda | `templates/beranda.html` | `/` | Kartu tahun (`data-komponen="kartu-tahun"`), sorotan tahun terbaru (`kartu-angka`) |
-| Laporan tahun | `templates/laporan.html` | `/2026/` | 11 bagian bernomor, 8 kartu angka, 7 figure grafik, 15 tabel (7 di dalam figure) |
-| Tahun belum diisi | `templates/tahun_disiapkan.html` | `/2023/`, `/2024/`, `/2025/` | Status "halaman disiapkan" |
+| Laporan tahun berjalan | `templates/laporan.html` | `/2026/` | 11 bagian bernomor, 8 kartu angka, 7 figure grafik, 15 tabel (7 di dalam figure) |
+| Laporan tahunan | `templates/laporan_tahunan.html` | `/2023/`, `/2024/`, `/2025/` | 8 bagian bernomor (2023) atau 9 bagian (2024, 2025), 4 kartu angka, 2 sampai 6 figure grafik (lihat bagian 3a) |
+| Tahun belum diisi | `templates/tahun_disiapkan.html` | tahun baru dari panel admin | Status "halaman disiapkan" |
 | Galat | `templates/galat.html` | 404, 500 | Pesan galat |
 | Panel admin | `templates/admin/*.html` | `/admin/` | Formulir polos; boleh diberi gaya tetapi tidak wajib |
 
@@ -34,6 +35,21 @@ Pada pratinjau admin, `body` memiliki `data-pratinjau="ya"` dan `data-sumber-dat
 | `grafik-sanggar` | garis kumulatif terhadap target 22 sanggar | `kinerja_bidang[2].sanggar_dibina_kumulatif` |
 | `grafik-anggaran` | batang horizontal pagu dan realisasi per program | `anggaran.program` |
 | `tabel-ekraf-subsektor` | donat 6 subsektor | `kinerja_bidang[1].pelaku_ekraf_tervalidasi.per_subsektor` |
+
+## 3a. Halaman format tahunan (2023, 2024, 2025)
+
+`body` memiliki `data-format="tahunan"`. Bagian IKU berada di `section#capaian-iku` (h2) dengan subbagian `#iku-kunjungan`, `#iku-budaya`, dan `#iku-akip` (masing-masing h3), sehingga skrip ilustrasi yang menempel setelah `h3` pada `#iku-kunjungan` tetap berjalan.
+
+| ID figure | Tahun | Jenis yang disarankan konten | Data | Status pada `assets/js/site.js` |
+|---|---|---|---|---|
+| `grafik-kunjungan-tahunan` | 2023-2025 | batang kunjungan per tahun (wisnus dan wisman) dengan garis pertumbuhan | `kunjungan_tahunan` | Belum ada; tabel tampil |
+| `grafik-kunjungan` | 2025 | batang kunjungan per triwulan terhadap target | `iku[id=kunjungan].triwulan` (kunci `kunjungan`, `target`) | Berjalan |
+| `grafik-kunjungan-destinasi` | 2025 | batang horizontal 18 destinasi | `kunjungan_destinasi` | Belum ada; tabel tampil |
+| `grafik-budaya-rincian` | 2024, 2025 | donat cagar budaya dan OPK | `iku[id=budaya].rincian` | Belum ada; tabel tampil |
+| `grafik-akip` | 2025 | nilai komponen terhadap bobot (`data-sumbu-y="nilai"`) | `iku[id=akip].komponen` | Berjalan |
+| `grafik-anggaran` | 2023-2025 | batang horizontal pagu dan realisasi per program; kolom pagu awal tersedia pada 2023 dan 2024 | `anggaran.program` | Berjalan |
+
+Uji tanpa tampilan pada 4 Desember 2026 dengan aset `main` (commit 6c0365d): tidak ada galat skrip; grafik tampil 1 (2023), 1 (2024), dan 3 (2025). Elemen `#iku-cagar-budaya` tidak ada pada halaman tahunan; ilustrasi Masjid Azizi dapat dipasang pada `#iku-budaya`.
 
 Jenis grafik pada atribut `data-grafik` adalah saran dari sisi konten; Codex boleh memilih bentuk lain selama data yang ditampilkan sama.
 
