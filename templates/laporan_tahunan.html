@@ -35,7 +35,7 @@
 
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="ringkasan">
-  <h2>{{ ns.bab }}. Ringkasan Kinerja</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Ringkasan Kinerja</h2>
   <ul id="angka-utama" data-komponen="kartu-angka">
     {%- for c in h.kartu %}
     <li data-metrik="{{ c.metrik }}" data-nilai="{{ c.nilai if c.nilai is not none else '' }}"><strong>{{ c.judul }}</strong> {{ c.teks }}</li>
@@ -61,7 +61,7 @@
 
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="kerangka">
-  <h2>{{ ns.bab }}. Kerangka Kinerja {{ tahun }}</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Kerangka Kinerja {{ tahun }}</h2>
   <dl id="dasar-perencanaan">
     <dt>RPJMD</dt><dd>{{ d.dasar_perencanaan.rpjmd }}</dd>
     <dt>Renstra</dt><dd>{{ d.dasar_perencanaan.renstra }}</dd>
@@ -87,12 +87,12 @@
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 {% set sub = namespace(i=0) %}
 <section id="capaian-iku">
-  <h2>{{ ns.bab }}. Capaian Indikator Kinerja Utama</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Capaian Indikator Kinerja Utama</h2>
 
 {%- if iku_k and k %}
 {% set sub.i = sub.i + 1 %}
 <section id="iku-kunjungan">
-  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_k.sasaran }}</h3>
+  <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.{{ "abcdefghijklmnopqrstuvwxyz"[sub.i-1] }}. {{ iku_k.sasaran }}</h3>
   {{ n('iku-kunjungan') }}
   <figure id="grafik-kunjungan-tahunan" data-grafik="batang" data-jalur="kunjungan_tahunan" data-sumbu-x="tahun" data-sumbu-y="jumlah">
     <table>
@@ -160,7 +160,7 @@
 {%- if iku_b %}
 {% set sub.i = sub.i + 1 %}
 <section id="iku-budaya">
-  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_b.sasaran }}</h3>
+  <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.{{ "abcdefghijklmnopqrstuvwxyz"[sub.i-1] }}. {{ iku_b.sasaran }}</h3>
   {{ n('iku-budaya') }}
   {%- if iku_b.rincian %}
   <figure id="grafik-budaya-rincian" data-grafik="donat" data-jalur="iku[id=budaya].rincian">
@@ -204,7 +204,7 @@
 {%- if iku_a %}
 {% set sub.i = sub.i + 1 %}
 <section id="iku-akip">
-  <h3>{{ ns.bab }}.{{ sub.i }} {{ iku_a.sasaran }}</h3>
+  <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.{{ "abcdefghijklmnopqrstuvwxyz"[sub.i-1] }}. {{ iku_a.sasaran }}</h3>
   {{ n('iku-akip') }}
   {%- if iku_a.komponen %}
   <figure id="grafik-akip" data-grafik="batang-horizontal" data-jalur="iku[id=akip].komponen" data-sumbu-x="komponen" data-sumbu-y="nilai" data-pembanding="bobot">
@@ -227,11 +227,11 @@
 {%- if d.kinerja_bidang %}
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="kinerja-bidang">
-  <h2>{{ ns.bab }}. Capaian Program dan Kegiatan</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Capaian Program dan Kegiatan</h2>
   {{ n('kinerja-bidang') }}
   {%- for b in d.kinerja_bidang %}
   <section id="{{ b.id }}">
-    <h3>{{ ns.bab }}.{{ loop.index }} {{ b.bidang }}</h3>
+    <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.{{ "abcdefghijklmnopqrstuvwxyz"[loop.index-1] }}. {{ b.bidang }}</h3>
     <table data-sumber="kinerja_bidang[id={{ b.id }}].indikator">
       <caption>{{ nomor() }} Capaian {{ b.bidang }} Tahun {{ tahun }}</caption>
       <thead><tr><th scope="col">Indikator atau Kegiatan</th><th scope="col">Target</th><th scope="col">Realisasi</th><th scope="col">Keterangan</th></tr></thead>
@@ -249,7 +249,7 @@
 {%- if ag %}
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="anggaran">
-  <h2>{{ ns.bab }}. Realisasi Anggaran</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Realisasi Anggaran</h2>
   {{ n('anggaran') }}
   {%- set ada_awal = ag.pagu_awal is defined %}
   <figure id="grafik-anggaran" data-grafik="batang-horizontal" data-jalur="anggaran.program" data-sumbu-x="program" data-sumbu-y="realisasi" data-pembanding="pagu">
@@ -282,10 +282,10 @@
 {%- if d.kendala_dan_strategi %}
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="kendala">
-  <h2>{{ ns.bab }}. Kendala dan Strategi</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Kendala dan Strategi</h2>
   {%- for x in d.kendala_dan_strategi %}
   <section id="{{ x.id }}">
-    <h3>{{ ns.bab }}.{{ loop.index }} {{ x.judul }}</h3>
+    <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.{{ "abcdefghijklmnopqrstuvwxyz"[loop.index-1] }}. {{ x.judul }}</h3>
     {{ blok(x.narasi) }}
   </section>
   {%- endfor %}
@@ -295,7 +295,7 @@
 {%- if d.prestasi %}
 {% set ns.bab = ns.bab + 1 %}{% set ns.t = 0 %}
 <section id="prestasi">
-  <h2>{{ ns.bab }}. Prestasi dan Penghargaan</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Prestasi dan Penghargaan</h2>
   {{ n('prestasi') }}
   <ul data-komponen="daftar-periksa">
     {%- for x in d.prestasi %}
@@ -307,13 +307,13 @@
 
 {% set ns.bab = ns.bab + 1 %}
 <section id="metodologi">
-  <h2>{{ ns.bab }}. Catatan Metodologi dan Sumber Data</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Catatan Metodologi dan Sumber Data</h2>
   <section id="metodologi-status">
-    <h3>{{ ns.bab }}.1 Status Data</h3>
+    <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.a. Status Data</h3>
     {{ n('metodologi-status') }}
   </section>
   <section id="metodologi-catatan">
-    <h3>{{ ns.bab }}.2 Catatan Perhitungan</h3>
+    <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.b. Catatan Perhitungan</h3>
     <dl id="catatan-metodologi" data-sumber="catatan_metodologi">
       {%- for kode, c in d.catatan_metodologi.items() %}
       <dt id="{{ kode }}">{{ kode }}. {{ c.judul }}</dt>
@@ -322,7 +322,7 @@
     </dl>
   </section>
   <section id="metodologi-sumber">
-    <h3>{{ ns.bab }}.3 Dokumen Sumber Utama</h3>
+    <h3>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}.c. Dokumen Sumber Utama</h3>
     <ul>
       {%- for x in d.sumber_utama %}
       <li>{{ x }}</li>
@@ -334,7 +334,7 @@
 
 {% set ns.bab = ns.bab + 1 %}
 <section id="istilah">
-  <h2>{{ ns.bab }}. Daftar Istilah</h2>
+  <h2>{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[ns.bab-1] }}. Daftar Istilah</h2>
   <dl>
     {%- for x in d.istilah %}
     <dt>{{ x.istilah }}</dt><dd>{{ x.definisi }}</dd>
