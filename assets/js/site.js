@@ -9,7 +9,7 @@ function element(tag, text, className) {
 
 function prepareLayout() {
   const title = document.querySelector("main h1");
-  if (!title) return;
+  if (!title || title.closest(".portal-hero")) return;
   let cover = title.closest("header");
   if (!cover) {
     cover = element("div");
@@ -26,7 +26,7 @@ function prepareLayout() {
     const contents = element("details", null, "contents");
     const list = element("ol");
     for (const heading of headings) {
-      const link = element("a", heading.textContent.replace(/^\d+\.\s*/, ""));
+      const link = element("a", heading.textContent.replace(/^[A-Z]\.\s*/, ""));
       link.href = "#" + heading.parentElement.id;
       const item = element("li");
       item.append(link);
@@ -301,3 +301,25 @@ function decorateReport() {
 prepareLayout();
 decorateReport();
 loadCharts().catch(() => { /* Tabel HTML tersedia saat data gagal dimuat. */ });
+
+const jungle = document.querySelector(".jungle");
+if (jungle) {
+  const notes = {
+    people: "Wisatawan menyusuri jalur setapak di bawah kanopi hutan.",
+    orang: "Orang utan bergelayut di dahan, di atas jalur trekking.",
+    elephant: "Gajah berada di tepian sungai, di seberang jalur wisatawan."
+  };
+  const buttons = jungle.querySelectorAll("button[data-focus]");
+  function focusScene(id) {
+    jungle.dataset.selected = id;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.focus === id)));
+    document.getElementById("scene-note").textContent = notes[id] || "Pilih objek untuk melihatnya lebih dekat.";
+  }
+  for (const button of buttons) {
+    const id = button.dataset.focus;
+    const toggle = () => focusScene(jungle.dataset.selected === id ? "" : id);
+    button.addEventListener("click", toggle);
+    jungle.querySelector("#" + id).addEventListener("click", toggle);
+  }
+  jungle.addEventListener("keydown", event => { if (event.key === "Escape") focusScene(""); });
+}
