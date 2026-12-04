@@ -17,7 +17,7 @@ Berkas ini berlaku untuk Claude, Codex (ChatGPT), dan Hermes. Pemilik repositori
 
 ## 3. Kontrak antara konten dan desain
 
-Halaman dirender server dari `templates/laporan.html`. Desain membaca data dan struktur melalui atribut berikut. Nama atribut, `id` bagian, dan bentuk JSON tidak diubah tanpa kesepakatan.
+Halaman dirender server dari `templates/laporan.html` (format triwulan, misalnya 2026) dan `templates/laporan_tahunan.html` (format tahunan, 2023 sampai 2025). Desain membaca data dan struktur melalui atribut berikut. Nama atribut, `id` bagian, dan bentuk JSON tidak diubah tanpa kesepakatan.
 
 | Atribut | Arti |
 |---|---|
@@ -38,9 +38,9 @@ Setiap grafik dibungkus `<figure>` yang berisi `<table>` sebagai versi teks. Tab
 3. Perbedaan angka antardokumen sumber dicatat di `catatan_metodologi` dan Bagian 10 halaman tahun, tidak diubah diam-diam.
 4. Data pribadi (nomor telepon, NIP, alamat rumah, nama pelaku usaha perorangan) tidak dimuat di situs.
 
-## 5. Menambah tahun 2023 sampai 2025
+## 5. Menambah atau menutup tahun
 
-1. Isi `data/<tahun>.json` mengikuti `docs/SKEMA-DATA.md` dan contoh `data/2026.json`; gunakan `data/bahan-awal-2023-2025.json` sebagai titik awal dan verifikasi dengan LAKIP tahun bersangkutan.
-2. Ubah `status` menjadi `terisi`, lalu jalankan `python3 scripts/validasi.py <tahun>` dan pytest.
+1. Tahun berjalan memakai format triwulan (contoh `data/2026.json`). Tahun yang sudah ditutup dengan LAKIP memakai format tahunan (`"format": "tahunan"`, contoh `data/2025.json`); lihat `docs/SKEMA-DATA.md` bagian 6.
+2. Isi `status` dengan `terisi`, lalu jalankan `python3 scripts/validasi.py <tahun>` dan pytest.
 3. Buka pull request `data/<tahun>`. Setelah digabung, Hermes mengimpor berkas tersebut; admin memeriksa pratinjau lalu menerbitkan.
 4. Tidak perlu menyalin atau menyunting HTML: halaman tahun dirender dari template yang sama.

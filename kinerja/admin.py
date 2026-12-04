@@ -7,7 +7,7 @@ from flask import (Blueprint, Response, abort, current_app, flash, g, jsonify, r
 
 from . import formulir, repositori, turunan, validasi
 from .auth import PembatasMasuk, mulai_sesi, pengguna_aktif, periksa_csrf, perlu_masuk
-from .publik import konteks_laporan
+from .publik import konteks_laporan, templat_laporan
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 log = logging.getLogger(__name__)
@@ -208,7 +208,7 @@ def pratinjau(tahun):
     if d.get("status") != "terisi":
         return render_template("tahun_disiapkan.html", tahun=tahun, pratinjau=True)
     ctx = konteks_laporan(d, url_for("admin.draf_json", tahun=tahun), meta=r, pratinjau=True)
-    return render_template("laporan.html", **ctx)
+    return render_template(templat_laporan(d), **ctx)
 
 
 @bp.get("/<int:tahun>/draf.json")

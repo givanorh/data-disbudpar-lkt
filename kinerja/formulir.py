@@ -14,6 +14,7 @@ LABEL = {
     "objek_kumulatif": "Objek kumulatif",
     "pct": "Persentase (%)",
     "penetapan_baru": "Penetapan baru (objek)",
+    "target": "Target kunjungan (orang)",
 }
 BULAT = {"kunjungan", "objek_kumulatif", "penetapan_baru"}
 SERI_BIDANG = (("informasi_per_tw", "Informasi pemasaran dipublikasikan"),
@@ -32,7 +33,47 @@ def tampil(nilai, jenis):
     return str(nilai)
 
 
+def grup_tahunan(d):
+    """Isian untuk dokumen format tahunan: target dan realisasi tahunan, bukan seri triwulan."""
+    grup = [{"judul": "Posisi data", "isian": [
+        _isian("posisi_data", "Keterangan posisi data", "teks", d.get("posisi_data"))]}]
+    for i, x in enumerate(d.get("iku", [])):
+        isian = [
+            _isian(f"iku.{i}.target", "Target (teks tampilan)", "teks", x.get("target")),
+            _isian(f"iku.{i}.realisasi", "Realisasi (teks tampilan)", "teks", x.get("realisasi")),
+            _isian(f"iku.{i}.capaian_tertulis", "Capaian tertulis pada LAKIP", "teks", x.get("capaian_tertulis")),
+        ]
+        if "target_nilai" in x:
+            isian.append(_isian(f"iku.{i}.target_nilai", "Target (angka)", "desimal", x.get("target_nilai")))
+        if "realisasi_nilai" in x:
+            isian.append(_isian(f"iku.{i}.realisasi_nilai", "Realisasi (angka)", "desimal", x.get("realisasi_nilai")))
+        for j, tw in enumerate(x.get("triwulan", [])):
+            for k in ("kunjungan", "target"):
+                if k in tw:
+                    isian.append(_isian(f"iku.{i}.triwulan.{j}.{k}", f"{triwulan(tw['tw'])}: {LABEL.get(k, k)}",
+                                        "bulat", tw.get(k)))
+        grup.append({"judul": f"IKU: {x.get('indikator', x.get('id'))}", "isian": isian})
+    for i, b in enumerate(d.get("kinerja_bidang", [])):
+        isian = []
+        for j, ind in enumerate(b.get("indikator", [])):
+            for k in ("target", "realisasi", "keterangan"):
+                isian.append(_isian(f"kinerja_bidang.{i}.indikator.{j}.{k}", f"{ind['indikator']}: {k}", "teks",
+                                    ind.get(k)))
+        grup.append({"judul": b.get("bidang", b.get("id")), "isian": isian})
+    ang = d.get("anggaran") or {}
+    if ang.get("program"):
+        isian = [_isian("anggaran.posisi", "Posisi data anggaran", "teks", ang.get("posisi"))]
+        for i, p in enumerate(ang["program"]):
+            isian.append(_isian(f"anggaran.program.{i}.pagu", f"Pagu akhir {p['program']}", "bulat", p.get("pagu")))
+            isian.append(_isian(f"anggaran.program.{i}.realisasi", f"Realisasi {p['program']}", "bulat",
+                                p.get("realisasi")))
+        grup.append({"judul": "Realisasi anggaran", "isian": isian})
+    return grup
+
+
 def grup_triwulan(d):
+    if d.get("format") == "tahunan":
+        return grup_tahunan(d)
     grup = [{"judul": "Posisi data", "isian": [
         _isian("posisi_tw", "Posisi triwulan data (1 sampai 4)", "bulat", d.get("posisi_tw")),
         _isian("posisi_data", "Keterangan posisi data", "teks", d.get("posisi_data")),

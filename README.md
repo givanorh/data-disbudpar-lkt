@@ -18,8 +18,7 @@ Aturan kerja bersama ada di [AGENTS.md](AGENTS.md); rancangan aplikasi di [docs/
 kinerja/                Aplikasi Flask: rute publik, API, panel admin, CLI, validasi, angka turunan
 templates/              Template Jinja2 (laporan, beranda, panel admin)
 assets/                 CSS, JavaScript, gambar (Codex)
-data/<tahun>.json       Data awal per tahun; diimpor ke basis data
-data/bahan-awal-2023-2025.json  Angka awal dari LAKIP 2025 untuk pengisian berikutnya
+data/<tahun>.json       Data per tahun; 2023-2025 format tahunan, 2026 format triwulan
 tests/                  Pytest
 scripts/validasi.py     Validasi berkas data tanpa menjalankan aplikasi
 deploy/                 Contoh konfigurasi Nginx

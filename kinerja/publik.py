@@ -20,6 +20,11 @@ def konteks_laporan(d, sumber_data, **lain):
     )
 
 
+def templat_laporan(d):
+    """Dokumen format tahunan memakai templat laporan_tahunan.html; format triwulan memakai laporan.html."""
+    return "laporan_tahunan.html" if d.get("format") == turunan.FORMAT_TAHUNAN else "laporan.html"
+
+
 def _data_terbit(tahun):
     try:
         return repositori.ambil_terbit(tahun)
@@ -49,7 +54,7 @@ def laporan(tahun):
     if not d or d.get("status") != "terisi":
         return render_template("tahun_disiapkan.html", tahun=tahun, tahun_aktif=tahun)
     ctx = konteks_laporan(d, url_for("publik.data_json", tahun=tahun), meta=meta, pratinjau=False)
-    return render_template("laporan.html", **ctx)
+    return render_template(templat_laporan(d), **ctx)
 
 
 def _json_cache(isi, etag):

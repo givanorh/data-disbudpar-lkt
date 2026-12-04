@@ -8,6 +8,7 @@ Setiap tahun disimpan sebagai satu dokumen JSON, di basis data dan sebagai salin
 |---|---|---|
 | `tahun` | bilangan bulat | Tahun anggaran |
 | `status` | teks | `terisi` atau `belum diisi`; aturan angka hanya diperiksa untuk `terisi` |
+| `format` | teks | Tidak diisi untuk format triwulan (2026); `tahunan` untuk tahun yang ditutup dengan LAKIP (bagian 6) |
 | `posisi_data` | teks | Keterangan posisi data, misalnya "Triwulan III (bahan paparan ... 16 November 2026)" |
 | `posisi_tw` | 1-4 | Triwulan terakhir yang datanya tersedia |
 | `dasar_perencanaan` | objek | RPJMD, Renstra, sasaran RPJMD, tujuan dinas, PK |
@@ -69,3 +70,27 @@ Narasi ditulis dalam Markdown tanpa HTML. Angka turunan ditulis sebagai token, m
 2. Rupiah ditulis dalam satuan rupiah penuh.
 3. Nilai yang belum tersedia ditulis `null`, bukan `0`.
 4. Angka turunan tidak disimpan di dokumen.
+
+## 6. Format tahunan
+
+Dokumen dengan `"format": "tahunan"` (2023, 2024, 2025) dirender oleh `templates/laporan_tahunan.html`, dihitung oleh `kinerja/tahunan.py`, dan wajib memakai `posisi_tw` = 4.
+
+| Kunci | Isi |
+|---|---|
+| `dasar_perencanaan` | `rpjmd`, `renstra`, `perjanjian_kinerja`, `sasaran` (daftar) |
+| `iku[]` | `id` (`kunjungan`, `budaya`, `akip`), `sasaran`, `indikator`, `satuan` (`persen`, `objek`, `predikat`), `formula`, `target_pk_murni` (teks, opsional), `target` (teks), `target_nilai` (angka), `realisasi` (teks), `realisasi_nilai` (angka atau null), `capaian_tertulis` (teks LAKIP atau null), `catatan` |
+| `iku[id=kunjungan].triwulan[]` | `tw`, `kunjungan`, `target` (opsional; 2025) |
+| `iku[id=budaya]` | `rincian` {`cagar_budaya`, `opk`}, `label` untuk kartu angka |
+| `iku[id=akip]` | `predikat`, `realisasi_sebelumnya` {`tahun`, `skor`, `predikat`}, `komponen[]` {`komponen`, `bobot`, `nilai`}, `pembanding` |
+| `kunjungan_tahunan[]` | `tahun`, `wisnus`, `wisman`, `jumlah`; wajib memuat tahun N dan N-1 |
+| `kunjungan_destinasi[]` | `destinasi`, `wisnus`, `wisman`, `jumlah` (opsional) |
+| `cagar_budaya[]`, `opk_dilestarikan[]` | {`nama`, `kategori`} dan {`nama`, `jumlah_objek`} |
+| `kinerja_bidang[]` | `id`, `bidang`, `indikator[]` {`indikator`, `target`, `realisasi`, `keterangan`} dalam teks |
+| `anggaran` | `posisi`, `program[]` {`kode`, `program`, `kelompok` (`pariwisata`, `kebudayaan`, `penunjang`), `pagu_awal` (opsional), `pagu`, `realisasi`, `catatan`}, `jumlah_realisasi_tertulis`, `catatan_total`, `pendapatan` {`uraian`, `target`, `realisasi`} |
+| `kendala_dan_strategi[]` | `id`, `judul`, `kendala`, `strategi[]`, `narasi` |
+| `prestasi[]` | `tahun`, `prestasi`, `catatan` (opsional) |
+
+Kunci narasi: `pengantar`, `ringkasan`, `kerangka`, `iku-kunjungan`, `iku-kunjungan-triwulan`, `iku-kunjungan-destinasi`, `iku-budaya`, `iku-akip`, `kinerja-bidang`, `anggaran`, `prestasi`, `metodologi-status`.
+
+Aplikasi menghitung ulang pertumbuhan kunjungan, capaian kunjungan dengan metode LAKIP (kunjungan N dibagi kunjungan N-1 yang dinaikkan sebesar target), capaian objek, rasio komponen AKIP, serta jumlah dan persentase anggaran. Selisih antara angka tertulis dan hasil hitung ulang sebesar 0,05 poin atau lebih wajib dirujuk catatan metodologi. Token yang tersedia antara lain `kunjungan_jumlah`, `pertumbuhan_hitung`, `target_kunjungan_jumlah`, `capaian_kunjungan_hitung`, `budaya_capaian_hitung`, `akip_skor`, `akip_kenaikan`, `anggaran_pagu`, `anggaran_persen`, `anggaran_tambahan`, `program_terendah`, dan `pad_persen`; daftar lengkap tampil di halaman pemeriksaan draf.
+

@@ -1,5 +1,12 @@
 # Catatan Perubahan
 
+## 2026-12-04 (Claude) data 2023, 2024, 2025
+
+- Tahun 2023, 2024, dan 2025 diisi dengan format tahunan (`"format": "tahunan"`): IKU dengan capaian tertulis dan hitung ulang, kunjungan 2020-2025, kunjungan per triwulan dan per destinasi (2025), cagar budaya dan OPK, komponen AKIP (2025), capaian kegiatan per bidang, anggaran per program dengan pagu awal (2023, 2024), kendala, prestasi, dan catatan metodologi.
+- Modul baru `kinerja/tahunan.py` (angka turunan dan validasi), templat `templates/laporan_tahunan.html`, formulir admin untuk format tahunan.
+- Selisih sumber yang dicatat: pertumbuhan 2025 tertulis 31,7% (hitung ulang 31,80%), capaian OPK dan cagar budaya 2025 tertulis 101% (144% terhadap PK perubahan), jumlah realisasi 2024 tertulis Rp7.768.249.267 (jumlah program Rp7.768.249.767), wisman 2024 dua angka, peringkat ADWI 2023 dua angka.
+- `data/bahan-awal-2023-2025.json` dihapus karena isinya sudah dipindahkan ke data tahunan.
+
 ## 2026-12-04 (Claude) situs dinamis
 
 - Situs statis diganti aplikasi Flask + SQLite: halaman dirender dari basis data, angka turunan dihitung otomatis (`kinerja/turunan.py`), narasi memakai token `[[nama_token]]`.

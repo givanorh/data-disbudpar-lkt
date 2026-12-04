@@ -1,15 +1,314 @@
 {
   "tahun": 2023,
-  "status": "belum diisi",
-  "posisi_data": null,
-  "instansi": "Dinas Kebudayaan dan Pariwisata Kabupaten Langkat",
-  "catatan_pengisian": "Isi mengikuti skema data/2026.json (lihat docs/SKEMA-DATA.md). Bahan awal tersedia di data/bahan-awal-2023-2025.json. Ubah status menjadi 'terisi' setelah angka diverifikasi, lalu jalankan scripts/validasi.py.",
-  "iku": [],
-  "kinerja_bidang": [],
-  "anggaran": {},
-  "rencana_aksi_kegiatan": [],
-  "tindak_lanjut_lhe": {},
+  "status": "terisi",
+  "format": "tahunan",
+  "posisi_data": "Akhir tahun anggaran 2023 (Monev Desember 2023 dan data pembanding LAKIP 2024 dan 2025)",
+  "posisi_tw": 4,
+  "instansi": "Dinas Pariwisata dan Kebudayaan Kabupaten Langkat",
+  "dasar_perencanaan": {
+    "rpjmd": "RPJMD Kabupaten Langkat 2019-2024",
+    "renstra": "Renstra Dinas Pariwisata dan Kebudayaan 2019-2024 (tahun keempat)",
+    "perjanjian_kinerja": "Target tahunan Renstra 2019-2024 sebagaimana dikutip pada LAKIP 2024",
+    "sasaran": [
+      "Meningkatkan Kunjungan Pariwisata Langkat",
+      "Mengembangkan Daya Tarik Wisata Budaya Lokal",
+      "Meningkatnya Akuntabilitas Kinerja Perangkat Daerah"
+    ]
+  },
+  "iku": [
+    {
+      "id": "kunjungan",
+      "sasaran": "Meningkatkan Kunjungan Pariwisata Langkat",
+      "indikator": "Persentase Peningkatan Jumlah Kunjungan Wisatawan",
+      "satuan": "persen",
+      "formula": "(jumlah kunjungan tahun N - jumlah kunjungan tahun N-1) / jumlah kunjungan tahun N-1 x 100%; jumlah kunjungan dihitung dari tiket masuk objek wisata yang terjual",
+      "target": "2%",
+      "target_nilai": 2,
+      "realisasi": "69,9%",
+      "realisasi_nilai": 69.9,
+      "capaian_tertulis": null,
+      "catatan": [
+        "M1"
+      ]
+    },
+    {
+      "id": "budaya",
+      "sasaran": "Mengembangkan Daya Tarik Wisata Budaya Lokal",
+      "indikator": "Jumlah Objek Wisata Budaya Lokal",
+      "satuan": "objek",
+      "formula": "Jumlah OPK yang dilindungi, dikembangkan, dan dimanfaatkan (objek) ditambah cagar budaya yang ditetapkan atau dikelola (unit)",
+      "target": "39 objek",
+      "target_nilai": 39,
+      "realisasi": "55 objek",
+      "realisasi_nilai": 55,
+      "capaian_tertulis": null,
+      "label": "objek wisata budaya lokal",
+      "catatan": [
+        "M2"
+      ]
+    },
+    {
+      "id": "akip",
+      "sasaran": "Meningkatnya Akuntabilitas Kinerja Perangkat Daerah",
+      "indikator": "Nilai Evaluasi AKIP",
+      "satuan": "predikat",
+      "formula": "Nilai hasil evaluasi implementasi SAKIP oleh Inspektorat Kabupaten Langkat dengan bobot komponen perencanaan kinerja 30, pengukuran kinerja 30, pelaporan kinerja 15, dan evaluasi akuntabilitas kinerja internal 25",
+      "target": "BB",
+      "realisasi": "B",
+      "realisasi_nilai": null,
+      "predikat": "B",
+      "capaian_tertulis": null,
+      "catatan": [
+        "M3"
+      ]
+    }
+  ],
+  "kunjungan_tahunan": [
+    {
+      "tahun": 2020,
+      "wisnus": 104776,
+      "wisman": 4528,
+      "jumlah": 109304
+    },
+    {
+      "tahun": 2021,
+      "wisnus": 35658,
+      "wisman": 0,
+      "jumlah": 35658
+    },
+    {
+      "tahun": 2022,
+      "wisnus": 70070,
+      "wisman": 6444,
+      "jumlah": 76514
+    },
+    {
+      "tahun": 2023,
+      "wisnus": 107514,
+      "wisman": 22486,
+      "jumlah": 130000
+    }
+  ],
+  "kinerja_bidang": [
+    {
+      "id": "bidang-pariwisata",
+      "bidang": "Urusan Pariwisata",
+      "indikator": [
+        {
+          "indikator": "Pengembangan daya tarik wisata",
+          "target": "4 lokasi",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan Rp1.476.753.613 dari pagu Rp1.637.800.629 (90,17%)."
+        },
+        {
+          "indikator": "Sarana prasarana kawasan strategis pariwisata",
+          "target": "2 kawasan",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan Rp298.684.912 dari pagu Rp307.257.552 (97,21%)."
+        },
+        {
+          "indikator": "Bahan promosi pariwisata",
+          "target": "3 dokumen",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Penguatan promosi melalui media cetak, elektronik, dan media lainnya."
+        },
+        {
+          "indikator": "Kamar tersedia di objek wisata",
+          "target": "-",
+          "realisasi": "898 kamar",
+          "keterangan": "Hasil pendataan Disbudpar Tahun 2023."
+        }
+      ]
+    },
+    {
+      "id": "bidang-kebudayaan",
+      "bidang": "Urusan Kebudayaan",
+      "indikator": [
+        {
+          "indikator": "OPK yang dilindungi, dikembangkan, dan dimanfaatkan",
+          "target": "15 objek",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan Rp365.867.500 dari pagu Rp379.469.040 (96,42%)."
+        },
+        {
+          "indikator": "Cagar budaya yang ditetapkan",
+          "target": "3 objek",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan subkegiatan penetapan cagar budaya Rp41.632.500 (100%)."
+        },
+        {
+          "indikator": "Objek diduga cagar budaya yang dilindungi",
+          "target": "10 objek",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan subkegiatan pelindungan cagar budaya Rp57.950.000 (100%)."
+        },
+        {
+          "indikator": "Pembinaan SDM kesenian (audisi calon anggota sanggar)",
+          "target": "15 orang",
+          "realisasi": "Kemajuan fisik 100%",
+          "keterangan": "Realisasi keuangan pembinaan SDM, lembaga, dan pranata tradisional Rp102.782.600 (99,51%)."
+        }
+      ]
+    }
+  ],
+  "anggaran": {
+    "posisi": "Realisasi fisik dan keuangan per Desember 2023 (Monev Tahun 2023)",
+    "program": [
+      {
+        "kode": "3.26.02",
+        "program": "Program Peningkatan Daya Tarik Destinasi Pariwisata",
+        "kelompok": "pariwisata",
+        "pagu_awal": 1489643129,
+        "pagu": 1945058181,
+        "realisasi": 1775438525,
+        "catatan": []
+      },
+      {
+        "kode": "3.26.03",
+        "program": "Program Pemasaran Pariwisata",
+        "kelompok": "pariwisata",
+        "pagu_awal": 54450000,
+        "pagu": 150250000,
+        "realisasi": 144975000,
+        "catatan": []
+      },
+      {
+        "kode": "3.26.05",
+        "program": "Program Pengembangan Sumber Daya Pariwisata dan Ekonomi Kreatif",
+        "kelompok": "pariwisata",
+        "pagu_awal": 242815000,
+        "pagu": 359207000,
+        "realisasi": 341660140,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.02",
+        "program": "Program Pengembangan Kebudayaan",
+        "kelompok": "kebudayaan",
+        "pagu_awal": 241783760,
+        "pagu": 491154640,
+        "realisasi": 477050100,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.05",
+        "program": "Program Pelestarian dan Pengelolaan Cagar Budaya",
+        "kelompok": "kebudayaan",
+        "pagu_awal": 80632500,
+        "pagu": 99582500,
+        "realisasi": 99582500,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.06",
+        "program": "Program Pengelolaan Permuseuman",
+        "kelompok": "kebudayaan",
+        "pagu_awal": 58120000,
+        "pagu": 758120000,
+        "realisasi": 750720000,
+        "catatan": []
+      },
+      {
+        "kode": "2.22.01",
+        "program": "Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota",
+        "kelompok": "penunjang",
+        "pagu_awal": 5043634273,
+        "pagu": 4640746815,
+        "realisasi": 4492457230,
+        "catatan": []
+      }
+    ],
+    "catatan": [
+      "M4"
+    ]
+  },
   "kendala_dan_strategi": [],
-  "prestasi": [],
-  "catatan_metodologi": {}
+  "prestasi": [
+    {
+      "tahun": 2023,
+      "prestasi": "Desa Wisata Perkebunan Bukit Lawang masuk jajaran desa wisata terbaik Anugerah Desa Wisata Indonesia (ADWI) 2023",
+      "catatan": [
+        "M5"
+      ]
+    }
+  ],
+  "catatan_metodologi": {
+    "M1": {
+      "judul": "Pertumbuhan dan capaian kunjungan",
+      "isi": "Pertumbuhan 2023 dihitung dari tabel kunjungan LAKIP 2024: (130.000 - 76.514) / 76.514 x 100% = 69,90%, sama dengan angka 69,9% pada tabel perbandingan LAKIP 2024. LAKIP 2023 tidak tersedia dalam folder sumber, sehingga capaian dihitung ulang dengan metode LAKIP 2024 dan LAKIP 2025: target 2% setara 76.514 x 1,02 = 78.044 orang, sehingga capaian = 130.000 / 78.044 x 100% = 166,57%."
+    },
+    "M2": {
+      "judul": "Objek wisata budaya lokal",
+      "isi": "Target 39 objek berasal dari target tahunan Renstra 2019-2024 yang dikutip pada Tabel 1 LAKIP 2024. Realisasi 55 objek berasal dari tabel realisasi 2021-2025 pada LAKIP 2025. Rincian jumlah CB dan OPK untuk tahun 2023 tidak tercantum pada dokumen sumber. Capaian hitung ulang = 55 / 39 x 100% = 141,03%."
+    },
+    "M3": {
+      "judul": "Nilai AKIP",
+      "isi": "Predikat B berasal dari tabel realisasi 2021-2025 pada LAKIP 2025; skor numeriknya tidak tercantum pada dokumen sumber. Target Renstra 2019-2024 untuk tahun 2023 adalah predikat BB. Rekomendasi Laporan Hasil Evaluasi (LHE) AKIP Nomor INSP.33/LHE/2023 telah ditindaklanjuti dan diserahkan kepada Inspektorat Kabupaten Langkat pada 17 Mei 2024 sebagai bahan evaluasi AKIP 2024."
+    },
+    "M4": {
+      "judul": "Pagu dan realisasi anggaran",
+      "isi": "Pagu akhir Rp8.444.119.136 dan realisasi Rp8.081.883.495 (95,71%) berasal dari Monev Desember 2023 dan sama dengan tabel perbandingan anggaran LAKIP 2025. Pagu awal Rp7.211.078.662 berasal dari Rencana Aksi Kinerja Tahun 2023. Dokumen 2023 menggunakan nomenklatur Dinas Pariwisata dan Kebudayaan."
+    },
+    "M5": {
+      "judul": "Peringkat ADWI 2023",
+      "isi": "LAKIP 2024 menyebut Desa Wisata Perkebunan Bukit Lawang masuk 75 besar ADWI 2023 pada uraian kegiatan dan 50 terbaik pada tabel data desa wisata. Halaman ini tidak mencantumkan peringkat sampai angka tersebut dikonfirmasi."
+    }
+  },
+  "sumber_utama": [
+    "Laporan Monitoring dan Evaluasi Realisasi Fisik dan Keuangan Anggaran, Desember 2023.",
+    "Rencana Aksi Kinerja Tahun 2023.",
+    "LAKIP Disbudpar 2024 (tabel kunjungan 2020-2024, target Renstra 2019-2024, dan data kamar 2023).",
+    "LAKIP Disbudpar 2025 (tabel realisasi IKU 2021-2025 dan perbandingan anggaran 2021-2025).",
+    "Berita Acara Tindak Lanjut Rekomendasi Hasil Evaluasi AKIP, 17 Mei 2024."
+  ],
+  "istilah": [
+    {
+      "istilah": "Anugerah Desa Wisata Indonesia (ADWI)",
+      "definisi": "Ajang penilaian desa wisata tingkat nasional yang diselenggarakan kementerian yang membidangi pariwisata."
+    },
+    {
+      "istilah": "Capaian Kinerja",
+      "definisi": "Perbandingan realisasi terhadap target dalam persen. Untuk indikator pertumbuhan kunjungan, LAKIP Disbudpar membandingkan jumlah kunjungan tahun berjalan dengan jumlah kunjungan tahun sebelumnya yang dinaikkan sebesar persentase target."
+    },
+    {
+      "istilah": "Laporan Akuntabilitas Kinerja Instansi Pemerintah (LAKIP)",
+      "definisi": "Laporan tahunan perangkat daerah yang membandingkan realisasi dengan target Perjanjian Kinerja, disertai analisis capaian dan realisasi anggaran."
+    },
+    {
+      "istilah": "Monitoring dan Evaluasi (Monev)",
+      "definisi": "Laporan triwulanan yang membandingkan rencana aksi dengan capaian kinerja, capaian program atau kegiatan, dan realisasi anggaran."
+    },
+    {
+      "istilah": "Objek Pemajuan Kebudayaan (OPK)",
+      "definisi": "Sepuluh kelompok objek menurut Undang-Undang Nomor 5 Tahun 2017: tradisi lisan, manuskrip, adat istiadat, ritus, pengetahuan tradisional, teknologi tradisional, seni, bahasa, permainan rakyat, dan olahraga tradisional."
+    },
+    {
+      "istilah": "Objek Wisata Budaya Lokal",
+      "definisi": "Indikator Renstra 2019-2024 yang dihitung dari jumlah OPK yang dilindungi, dikembangkan, dan dimanfaatkan ditambah jumlah cagar budaya yang ditetapkan atau dikelola."
+    },
+    {
+      "istilah": "Pagu Awal dan Pagu Akhir",
+      "definisi": "Pagu awal adalah alokasi anggaran pada awal tahun sebagaimana tercantum dalam Rencana Aksi atau APBD murni. Pagu akhir adalah alokasi setelah perubahan anggaran pada tahun berjalan dan menjadi dasar persentase realisasi."
+    },
+    {
+      "istilah": "Predikat B",
+      "definisi": "Kategori hasil evaluasi AKIP untuk nilai 60 sampai 69,99, yang menunjukkan akuntabilitas kinerja baik."
+    },
+    {
+      "istilah": "Wisnus dan Wisman",
+      "definisi": "Wisatawan nusantara (domestik) dan wisatawan mancanegara."
+    }
+  ],
+  "narasi": {
+    "pengantar": "Halaman ini menyajikan capaian kinerja Dinas Pariwisata dan Kebudayaan (Disparbud) Kabupaten Langkat Tahun 2023, nomenklatur yang digunakan dalam dokumen tahun tersebut, dalam kerangka Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP). Tahun 2023 merupakan tahun keempat Rencana Strategis (Renstra) 2019-2024 yang mengacu pada Rencana Pembangunan Jangka Menengah Daerah (RPJMD) Kabupaten Langkat 2019-2024. Capaian Indikator Kinerja Utama (IKU) disusun dari data pembanding pada Laporan Akuntabilitas Kinerja Instansi Pemerintah (LAKIP) 2024 dan 2025, sedangkan realisasi anggaran bersumber dari laporan Monitoring dan Evaluasi (Monev) Desember 2023. Cakupannya meliputi kunjungan wisatawan, objek wisata budaya lokal yang terdiri atas Cagar Budaya (CB) dan Objek Pemajuan Kebudayaan (OPK), nilai evaluasi Akuntabilitas Kinerja Instansi Pemerintah (AKIP), serta realisasi anggaran.\n\nCara perhitungan dan keterbatasan sumber dijelaskan pada bagian [Catatan Metodologi](#metodologi). Istilah teknis dijelaskan pada bagian [Daftar Istilah](#istilah).",
+    "ringkasan": "Pada Tahun 2023, kunjungan wisatawan berjumlah [[kunjungan_jumlah]] orang, tumbuh [[pertumbuhan_hitung]] dari [[kunjungan_tahun_lalu]] orang pada tahun [[tahun_lalu]] dan jauh melampaui target pertumbuhan [[target_kunjungan_pct]]. Jumlah objek wisata budaya lokal mencapai [[budaya_realisasi]] objek dari target Renstra [[budaya_target]] objek. Nilai AKIP berada pada predikat [[akip_predikat]], satu tingkat di bawah target predikat BB. Realisasi anggaran tujuh program mencapai [[anggaran_realisasi]] atau [[anggaran_persen]] dari pagu [[anggaran_pagu]].",
+    "kerangka": "Renstra 2019-2024 menetapkan tiga sasaran strategis dengan target tahunan yang dipakai pada halaman ini: pertumbuhan kunjungan wisatawan 2% per tahun, objek wisata budaya lokal sebanyak 39 objek pada tahun 2023, dan nilai AKIP dengan predikat BB. Dokumen PK 2023 tidak tersedia dalam folder sumber, sehingga target diambil dari Renstra yang dikutip pada LAKIP 2024.",
+    "iku-kunjungan": "Jumlah kunjungan dihitung dari tiket masuk objek wisata yang terjual. Pada Tahun [[tahun]] tercatat [[kunjungan_jumlah]] orang, terdiri atas [[kunjungan_wisnus]] wisatawan nusantara (wisnus) dan [[kunjungan_wisman]] wisatawan mancanegara (wisman) atau [[porsi_wisman]] dari total kunjungan. Pertumbuhan dihitung dengan rumus ([[kunjungan_jumlah]] - [[kunjungan_tahun_lalu]]) / [[kunjungan_tahun_lalu]] x 100% = [[pertumbuhan_hitung]].\n\nTarget pertumbuhan [[target_kunjungan_pct]] setara [[kunjungan_tahun_lalu]] x [[target_faktor]] = [[target_kunjungan_jumlah]] orang. Dengan metode yang digunakan pada LAKIP 2024 dan 2025, capaian kinerja dihitung sebagai [[kunjungan_jumlah]] / [[target_kunjungan_jumlah]] x 100% = [[capaian_kunjungan_hitung]].",
+    "iku-budaya": "Indikator objek wisata budaya lokal dihitung dari jumlah OPK yang dilindungi, dikembangkan, dan dimanfaatkan ditambah jumlah CB yang ditetapkan atau dikelola. Realisasi Tahun 2023 sebanyak [[budaya_realisasi]] objek melampaui target Renstra [[budaya_target]] objek, dengan capaian hitung ulang [[budaya_realisasi]] / [[budaya_target]] x 100% = [[budaya_capaian_hitung]]. Rencana Aksi 2023 menargetkan pelindungan, pengembangan, dan pemanfaatan 15 OPK, penetapan 3 CB, dan pelindungan 10 objek diduga cagar budaya.",
+    "iku-akip": "Nilai AKIP Tahun 2023 berada pada predikat [[akip_predikat]], sedangkan target Renstra untuk tahun yang sama adalah predikat BB. Disbudpar menindaklanjuti rekomendasi LHE AKIP Nomor INSP.33/LHE/2023 dan menyerahkan dokumen tindak lanjutnya kepada Inspektorat Kabupaten Langkat pada 17 Mei 2024. Pada evaluasi berikutnya, nilai AKIP Disbudpar meningkat menjadi BB (70,06).",
+    "kinerja-bidang": "Capaian kegiatan Tahun 2023 disajikan berdasarkan target Rencana Aksi 2023 dan kemajuan fisik pada Monev Desember 2023. Seluruh subkegiatan teknis mencapai kemajuan fisik 100%.",
+    "anggaran": "Pagu tujuh program meningkat dari [[anggaran_pagu_awal]] pada Rencana Aksi menjadi [[anggaran_pagu]] pada akhir tahun, atau bertambah [[anggaran_tambahan]]. Penambahan terbesar terdapat pada [[program_tambahan_terbesar]] sebesar [[program_tambahan_terbesar_jumlah]]. Realisasi anggaran mencapai [[anggaran_realisasi]] atau [[anggaran_persen]], dengan sisa dana [[anggaran_sisa]]. Program urusan pariwisata terealisasi [[pariwisata_persen]] dan program urusan kebudayaan terealisasi [[kebudayaan_persen]]. Realisasi terendah terdapat pada [[program_terendah]] sebesar [[program_terendah_persen]].",
+    "prestasi": "Pengakuan berikut diperoleh desa wisata Langkat pada Tahun 2023.",
+    "metodologi-status": "Halaman Tahun 2023 disusun tanpa LAKIP 2023 karena dokumen tersebut tidak tersedia dalam folder sumber. Angka IKU berasal dari tabel pembanding LAKIP 2024 dan LAKIP 2025, target berasal dari Renstra 2019-2024, dan anggaran berasal dari Monev Desember 2023. Kolom hitung ulang pada tabel IKU menggunakan rumus yang dijelaskan pada catatan berikut."
+  }
 }

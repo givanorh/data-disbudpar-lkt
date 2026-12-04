@@ -47,4 +47,6 @@ def test_format_indonesia():
 
 
 def test_tahun_kosong_tanpa_turunan():
-    assert turunan.hitung(muat(2025))["token"] == {}
+    kerangka = {"tahun": 2027, "status": "belum diisi"}
+    assert turunan.hitung(kerangka)["token"] == {}
+    assert turunan.hitung({**kerangka, "format": "tahunan"})["token"] == {}
