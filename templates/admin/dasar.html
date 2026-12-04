@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block judul %}Panel Admin{% endblock %} - Data Kinerja Disbudpar Langkat</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body data-halaman="admin">
+<header id="kepala-admin">
+  <p><a href="{{ url_for('admin.dasbor') }}">Panel Admin Data Kinerja</a> | <a href="{{ url_for('publik.beranda') }}">Lihat situs</a></p>
+  {%- if pengguna_aktif() %}
+  <form method="post" action="{{ url_for('admin.keluar') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p>Masuk sebagai {{ pengguna_aktif().nama }} ({{ pengguna_aktif().peran }}). <button type="submit">Keluar</button></p>
+  </form>
+  {%- endif %}
+</header>
+<main>
+  {%- with pesan = get_flashed_messages(with_categories=true) %}
+  {%- if pesan %}
+  <ul id="pesan" role="status">
+    {%- for kategori, isi in pesan %}
+    <li data-kategori="{{ kategori }}">{{ isi }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- endwith %}
+  {% block isi %}{% endblock %}
+</main>
+</body>
+</html>

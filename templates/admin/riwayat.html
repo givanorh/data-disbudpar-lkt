@@ -1,0 +1,15 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}Riwayat {{ tahun }}{% endblock %}
+{% block isi %}
+<h1>Riwayat Perubahan Tahun {{ tahun }}</h1>
+<table id="tabel-riwayat">
+  <caption>50 perubahan terakhir</caption>
+  <thead><tr><th scope="col">Versi</th><th scope="col">Aksi</th><th scope="col">Pengguna</th><th scope="col">Waktu</th><th scope="col">SHA-256</th><th scope="col">Unduh</th></tr></thead>
+  <tbody>
+    {%- for r in baris %}
+    <tr><td>{{ r.versi }}</td><td>{{ r.aksi }}</td><td>{{ r.pengguna }}</td><td>{{ r.waktu|waktu_wib }}</td><td><code>{{ r.sha256[:12] }}</code></td><td><a href="{{ url_for('admin.unduh_riwayat', ident=r.id) }}">JSON</a></td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('admin.dasbor') }}">Kembali ke dasbor</a></p>
+{% endblock %}

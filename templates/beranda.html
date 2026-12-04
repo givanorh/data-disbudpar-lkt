@@ -1,0 +1,43 @@
+{% extends "dasar.html" %}
+{% block meta %}<meta name="description" content="Data dan infografik kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat per tahun anggaran.">{% endblock %}
+{% block atribut_body %}data-halaman="beranda"{% endblock %}
+{% block isi %}
+<main>
+  <h1>Data Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat</h1>
+  <p>Situs ini menyajikan capaian kinerja Dinas Kebudayaan dan Pariwisata (Disbudpar) Kabupaten Langkat per tahun anggaran berdasarkan dokumen Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP), yaitu Perjanjian Kinerja (PK), Rencana Aksi, laporan Monitoring dan Evaluasi (Monev) triwulanan, dan Laporan Hasil Evaluasi (LHE) Akuntabilitas Kinerja Instansi Pemerintah (AKIP). Setiap halaman tahun memuat angka utama, penjelasan capaian, realisasi anggaran, serta catatan metodologi.</p>
+
+  <section id="tahun-tersedia">
+    <h2>Laporan per Tahun</h2>
+    <ul data-komponen="kartu-tahun">
+      {%- for k in kartu_tahun %}
+      <li data-tahun="{{ k.tahun }}" data-status="{{ 'terisi' if k.terisi else 'belum-diisi' }}">
+        <h3><a href="{{ url_for('publik.laporan', tahun=k.tahun) }}">Tahun {{ k.tahun }}</a></h3>
+        {%- if k.terisi %}
+        <p>{{ k.ringkasan }}</p>
+        {%- else %}
+        <p>Halaman disiapkan. Data akan ditambahkan berdasarkan LAKIP Disbudpar {{ k.tahun }}.</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- if sorotan %}
+  <section id="sorotan-{{ sorotan.tahun }}" data-sumber-data="{{ url_for('publik.data_json', tahun=sorotan.tahun) }}">
+    <h2>Sorotan Tahun {{ sorotan.tahun }}</h2>
+    <ul data-komponen="kartu-angka">
+      {%- for c in sorotan.kartu %}
+      <li data-metrik="{{ c.metrik }}" data-nilai="{{ c.nilai }}"><strong>{{ c.judul }}</strong> {{ c.teks }}</li>
+      {%- endfor %}
+    </ul>
+    <p><a href="{{ url_for('publik.laporan', tahun=sorotan.tahun) }}">Baca laporan lengkap Tahun {{ sorotan.tahun }}</a></p>
+  </section>
+  {%- endif %}
+
+  <section id="tentang-data">
+    <h2>Tentang Data</h2>
+    <p>Data setiap tahun tersedia dalam format JSON{% if sorotan %}, misalnya <a href="{{ url_for('publik.data_json', tahun=sorotan.tahun) }}">/data/{{ sorotan.tahun }}.json</a>{% endif %}, serta melalui <a href="{{ url_for('publik.api_daftar') }}">API data</a>. Angka pada halaman ini merujuk pada dokumen resmi Disbudpar; perbedaan angka antardokumen dijelaskan pada bagian catatan metodologi di setiap halaman tahun.</p>
+  </section>
+</main>
+{% endblock %}
+{% block kaki %}<p>Pembaruan terakhir: {{ diperbarui|tanggal_wib }}.</p>{% endblock %}

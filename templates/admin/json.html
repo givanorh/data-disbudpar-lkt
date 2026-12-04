@@ -1,0 +1,19 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}JSON {{ tahun }}{% endblock %}
+{% block isi %}
+<h1>Dokumen JSON Tahun {{ tahun }}</h1>
+<p>Sunting dokumen lengkap atau unggah berkas <code>{{ tahun }}.json</code> (maksimal 1 MB). Struktur mengikuti <code>docs/SKEMA-DATA.md</code>. Dokumen disimpan sebagai draf versi baru.</p>
+{%- if galat %}
+<div role="alert"><p>Dokumen belum disimpan:</p><ul>{% for g in galat %}<li>{{ g }}</li>{% endfor %}</ul></div>
+{%- endif %}
+{%- if peringatan %}
+<div><p>Peringatan:</p><ul>{% for g in peringatan %}<li>{{ g }}</li>{% endfor %}</ul></div>
+{%- endif %}
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="versi" value="{{ versi }}">
+  <p><label for="berkas">Unggah berkas JSON</label><br><input id="berkas" name="berkas" type="file" accept="application/json,.json"></p>
+  <p><label for="dokumen">Atau sunting langsung</label><br><textarea id="dokumen" name="dokumen" rows="40" cols="120" spellcheck="false">{{ teks }}</textarea></p>
+  <p><button type="submit">Simpan draf</button> <a href="{{ url_for('admin.dasbor') }}">Batal</a></p>
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "dasar.html" %}
+{% block judul %}Galat {{ kode }}{% endblock %}
+{% block isi %}
+<main>
+  <h1>Galat {{ kode }}</h1>
+  <p>{{ pesan }}</p>
+  <p><a href="{{ url_for('publik.beranda') }}">Kembali ke beranda</a></p>
+</main>
+{% endblock %}

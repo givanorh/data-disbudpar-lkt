@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block judul %}Data Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat{% endblock %}</title>
+{% block meta %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</head>
+<body {% block atribut_body %}{% endblock %}>
+
+<header id="kepala-situs">
+  <p><a href="{{ url_for('publik.beranda') }}"{% if beranda_aktif %} aria-current="page"{% endif %}>Data Kinerja Disbudpar Langkat</a></p>
+  <nav aria-label="Pilihan tahun">
+    <ul>
+      {%- for t in daftar_tahun_nav() %}
+      <li><a href="{{ url_for('publik.laporan', tahun=t) }}"{% if t == tahun_aktif %} aria-current="page"{% endif %}>{{ t }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>
+
+{% block isi %}{% endblock %}
+
+<footer id="kaki-situs">
+  <p>Dinas Kebudayaan dan Pariwisata Kabupaten Langkat. Jalan Imam Bonjol Nomor 62, Kwala Bingai, Stabat 20814.</p>
+  {% block kaki %}{% endblock %}
+</footer>
+
+</body>
+</html>

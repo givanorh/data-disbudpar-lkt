@@ -1,45 +1,71 @@
 # Skema Data Tahunan
 
-Setiap tahun memiliki satu berkas `data/<tahun>.json`. Contoh lengkap: `data/2026.json`.
+Setiap tahun disimpan sebagai satu dokumen JSON, di basis data dan sebagai salinan `data/<tahun>.json`. Contoh lengkap: `data/2026.json`. Aturan pemeriksaan ada di `kinerja/validasi.py`.
 
 ## 1. Kunci tingkat atas
 
 | Kunci | Tipe | Isi |
 |---|---|---|
-| `tahun` | angka | Tahun anggaran |
-| `status` | teks | `terisi` atau `belum diisi`; validasi angka hanya berjalan untuk `terisi` |
-| `posisi_data` | teks | Triwulan dan tanggal dokumen acuan |
+| `tahun` | bilangan bulat | Tahun anggaran |
+| `status` | teks | `terisi` atau `belum diisi`; aturan angka hanya diperiksa untuk `terisi` |
+| `posisi_data` | teks | Keterangan posisi data, misalnya "Triwulan III (bahan paparan ... 16 November 2026)" |
+| `posisi_tw` | 1-4 | Triwulan terakhir yang datanya tersedia |
 | `dasar_perencanaan` | objek | RPJMD, Renstra, sasaran RPJMD, tujuan dinas, PK |
-| `iku` | daftar | Indikator Kinerja Utama Kepala Dinas |
-| `kinerja_bidang` | daftar | Indikator per bidang dan sekretariat |
-| `anggaran` | objek | Pagu dan realisasi per program |
-| `rencana_aksi_kegiatan` | daftar | Kegiatan utama, target, anggaran, progres |
-| `tindak_lanjut_lhe`, `tindak_lanjut_lhe_2025` | objek | Rekomendasi LHE dan statusnya |
-| `kendala_dan_strategi` | daftar | Kendala per isu dan langkah yang ditempuh |
-| `prestasi` | daftar | Prestasi beserta tahun |
-| `catatan_metodologi` | objek | Kode `M1`, `M2`, dan seterusnya |
+| `kerangka.penanggung_jawab` | daftar | Sasaran, unit pengampu, program (Tabel 2.2) |
+| `iku` | daftar | Indikator Kinerja Utama Kepala Dinas (lihat bagian 2) |
+| `kinerja_bidang` | daftar | Indikator per bidang dan sekretariat (lihat bagian 3) |
+| `anggaran` | objek | `program` (kode, program, kelompok, pagu, realisasi, catatan), `catatan_total`, angka tertulis di paparan |
+| `rencana_aksi_kegiatan` | daftar | unit, kegiatan, target, anggaran, realisasi, progres |
+| `tindak_lanjut_lhe` | objek | `tahun_rekomendasi`, `jumlah_rekomendasi`, `rekomendasi` [{teks, status}] |
+| `tindak_lanjut_lhe_2025` | objek | Ringkasan tindak lanjut LHE tahun sebelumnya |
+| `kendala_dan_strategi` | daftar | id, judul, kendala, strategi, narasi |
+| `prestasi` | daftar | {tahun, prestasi} |
+| `cagar_budaya_ditetapkan` | daftar | Nama cagar budaya yang telah ditetapkan |
+| `agenda`, `judul_agenda` | daftar teks, teks | Agenda triwulan atau tahun berikutnya (boleh memuat token) |
+| `catatan_metodologi` | objek | `M1`: {judul, isi}, dan seterusnya |
+| `sumber_utama` | daftar teks | Dokumen sumber utama |
+| `istilah` | daftar | {istilah, definisi} |
+| `narasi` | objek | Paragraf Markdown per bagian (lihat bagian 4) |
 
 ## 2. Struktur satu IKU
 
 ```json
 {
   "id": "kunjungan",
-  "sasaran": "...",
-  "indikator": "...",
-  "satuan": "persen",
+  "sasaran": "Meningkatkan Kunjungan Pariwisata Langkat",
+  "indikator": "Persentase Pertumbuhan Kunjungan Wisatawan",
   "target_pk": 33.9,
   "target_renstra": 2.2,
-  "baseline": {"tahun": 2025, "realisasi_pct": 31.7},
-  "triwulan": [{"tw": 1, "...": "..."}],
-  "penanggung_jawab": ["..."],
-  "sumber": ["path berkas di folder Drive SAKIP"],
-  "catatan": ["M1"]
+  "baseline": {"tahun": 2025, "realisasi_pct": 31.7, "jumlah_kunjungan": 274671, "wisnus": 253203, "wisman": 21468},
+  "triwulan": [{"tw": 1, "kunjungan": 54010, "pertumbuhan_pct": 1.05}],
+  "tampil": {"realisasi_sebelumnya": "31,7%", "target_pk": "33,9%", "target_renstra": "2,2%"},
+  "catatan": ["M1", "M2"]
 }
 ```
 
-## 3. Aturan nilai
+Nilai `id` yang dikenali templat: `kunjungan`, `cagar_budaya`, `opk`, `akip`. Indikator cagar budaya dan OPK memakai `basis_jumlah` (pembagi persentase) dan `objek_kumulatif` per triwulan.
 
-1. Angka ditulis sebagai bilangan murni (titik desimal, tanpa pemisah ribuan). Format Indonesia diterapkan di HTML.
-2. Rupiah ditulis dalam satuan rupiah penuh, bukan juta atau miliar.
+## 3. Struktur satu bidang
+
+| Kunci | Isi |
+|---|---|
+| `id` | `bidang-destinasi`, `bidang-pemasaran`, `bidang-kebudayaan`, `bidang-sekretariat` (dipakai sebagai id bagian) |
+| `bidang` | Nama bidang |
+| `indikator` | [{sasaran, indikator, target, tw1, tw2, tw3, tw4, keterangan}]; nilai triwulan berupa teks tampilan |
+| `grafik` | Opsional: {id, jenis, jalur, target} untuk membungkus tabel bidang dalam figure grafik |
+| `informasi_per_tw`, `sanggar_dibina_kumulatif` | Opsional: 4 angka per triwulan (null bila belum ada) |
+| `pelatihan`, `pelaku_ekraf_tervalidasi`, `museum` | Opsional: rincian bidang |
+| `target_tenaga_terlatih`, `target_informasi`, `target_pelaku`, `target_sanggar_pct`, `basis_sanggar` | Angka target untuk perhitungan turunan |
+
+## 4. Narasi dan token
+
+Kunci narasi yang dirender templat: `pengantar`, `ringkasan`, `kerangka-tujuan`, `kerangka-iku`, `kerangka-iku-penutup`, `kerangka-cascading`, `iku-kunjungan`, `iku-kunjungan-analisis`, `iku-kunjungan-penutup`, `iku-cagar-budaya`, `iku-opk`, `iku-opk-penutup`, `iku-akip`, `iku-akip-penutup`, `<id bidang>`, `<id bidang>-penutup`, `anggaran-program`, `anggaran-program-penutup`, `lhe`, `prestasi`, `agenda`, `metodologi-status`.
+
+Narasi ditulis dalam Markdown tanpa HTML. Angka turunan ditulis sebagai token, misalnya `[[kunjungan_kumulatif]]` atau `[[anggaran_persen]]`. Daftar token beserta nilainya tersedia di halaman pemeriksaan draf pada panel admin. Token yang tidak tersedia menahan penerbitan.
+
+## 5. Aturan nilai
+
+1. Angka ditulis sebagai bilangan murni (titik desimal, tanpa pemisah ribuan). Format Indonesia diterapkan saat dirender.
+2. Rupiah ditulis dalam satuan rupiah penuh.
 3. Nilai yang belum tersedia ditulis `null`, bukan `0`.
-4. Pemeriksaan aritmetika khusus tahun 2026 ada di `scripts/validasi.py`. Saat mengisi tahun lain, tambahkan pemeriksaan untuk tahun tersebut.
+4. Angka turunan tidak disimpan di dokumen.

@@ -1,0 +1,29 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}Pemeriksaan {{ tahun }}{% endblock %}
+{% block isi %}
+<h1>Hasil Pemeriksaan Draf {{ tahun }} (versi {{ versi }})</h1>
+<p>{{ hasil.galat_list|length }} galat, {{ hasil.peringatan_list|length }} peringatan, {{ hasil.lulus_list|length }} lulus. Draf dapat diterbitkan bila tidak ada galat dan peringatan.</p>
+<table id="tabel-pemeriksaan">
+  <caption>Rincian pemeriksaan</caption>
+  <thead><tr><th scope="col">Hasil</th><th scope="col">Pemeriksaan</th></tr></thead>
+  <tbody>
+    {%- for tingkat, pesan in hasil.butir %}
+    <tr data-hasil="{{ tingkat }}"><td>{{ {'ok': 'Lulus', 'peringatan': 'Peringatan', 'galat': 'Galat'}[tingkat] }}</td><td>{{ pesan }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- if token %}
+<h2>Token Narasi</h2>
+<p>Token berikut dapat dipakai di narasi dengan format <code>[[nama_token]]</code>. Nilainya dihitung ulang setiap kali data berubah.</p>
+<table id="tabel-token">
+  <caption>Token dan nilai saat ini</caption>
+  <thead><tr><th scope="col">Token</th><th scope="col">Nilai</th></tr></thead>
+  <tbody>
+    {%- for k, v in token|dictsort %}
+    <tr><td><code>[[{{ k }}]]</code></td><td>{{ v }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- endif %}
+<p><a href="{{ url_for('admin.dasbor') }}">Kembali ke dasbor</a></p>
+{% endblock %}
