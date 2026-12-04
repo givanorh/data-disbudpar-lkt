@@ -51,3 +51,9 @@ main>.cover+p,#pengantar{color:var(--muted);font-size:1.05rem;margin:28px 0;max-
   @keyframes draw-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
 @media(prefers-reduced-motion:reduce){[data-komponen] li{transition:none}}
+
+#kepala-situs p a:has(.langkat-emblem)::before{display:none}
+.langkat-emblem{object-fit:contain;flex:none}
+.topic-photo img{aspect-ratio:16/9;object-fit:cover;object-position:center}
+#bidang-kebudayaan .topic-photo img{object-fit:contain;background:#18372a}
+#bidang-pemasaran .topic-photo,#bidang-kebudayaan .topic-photo{max-width:760px}

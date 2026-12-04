@@ -235,6 +235,15 @@ const icons = {
 };
 
 function decorateReport() {
+  const brand = document.querySelector("#kepala-situs p a");
+  if (brand) {
+    const emblem = element("img", null, "langkat-emblem");
+    emblem.src = "/assets/img/lambang-langkat.png";
+    emblem.alt = "Lambang Kabupaten Langkat";
+    emblem.width = 36;
+    emblem.height = 36;
+    brand.prepend(emblem);
+  }
   const targets = document.querySelectorAll("[data-metrik], article section[id] > h2, article section[id] > h3");
   for (const target of targets) {
     const icon = icons[target.dataset.metrik || target.parentElement.id];
@@ -252,23 +261,26 @@ function decorateReport() {
     term.prepend(symbol);
   }
 
-  for (const [id, file, alt] of [
-    ["iku-kunjungan", "wisatawan", ""],
-    ["iku-cagar-budaya", "azizi", "Ilustrasi Masjid Azizi, Tanjung Pura"]
+  for (const [id, file, captionText] of [
+    ["iku-kunjungan", "wisatawan.svg", ""],
+    ["iku-cagar-budaya", "masjid-azizi.jpg", "Masjid Azizi, Tanjung Pura"],
+    ["bidang-pemasaran", "kerajinan-bukit-lawang.jpg", "Koleksi kerajinan Desa Perkebunan Bukit Lawang"],
+    ["bidang-kebudayaan", "pembinaan-penari.jpg", "Pembinaan penari Langkat untuk Festival Melayu Serumpun 2025"]
   ]) {
     const section = document.getElementById(id);
     if (!section) continue;
     const panel = element("figure", null, "topic-art");
     const art = element("img");
-    art.src = "/assets/img/" + file + ".svg";
-    art.alt = alt;
+    art.src = "/assets/img/" + file;
+    art.alt = "";
     art.loading = "lazy";
-    art.width = 640;
-    art.height = 248;
-    panel.append(art);
-    if (alt) {
-      const caption = element("figcaption", "Masjid Azizi · Tanjung Pura");
-      panel.append(caption);
+    if (captionText) {
+      panel.classList.add("topic-photo");
+      panel.append(art, element("figcaption", captionText));
+    } else {
+      art.width = 640;
+      art.height = 248;
+      panel.append(art);
     }
     section.querySelector("h3").after(panel);
   }
