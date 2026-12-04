@@ -1,0 +1,12 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}Masuk{% endblock %}
+{% block isi %}
+<h1>Masuk Panel Admin</h1>
+{%- if pesan %}<p role="alert">{{ pesan }}</p>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <p><label for="nama">Nama pengguna</label><br><input id="nama" name="nama" autocomplete="username" required></p>
+  <p><label for="sandi">Sandi</label><br><input id="sandi" name="sandi" type="password" autocomplete="current-password" required></p>
+  <p><button type="submit">Masuk</button></p>
+</form>
+{% endblock %}

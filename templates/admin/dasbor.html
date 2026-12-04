@@ -1,0 +1,45 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}Dasbor{% endblock %}
+{% block isi %}
+<h1>Dasbor Data Kinerja</h1>
+<p>Perubahan disimpan sebagai draf. Halaman publik hanya menampilkan versi yang telah diterbitkan.</p>
+<table id="tabel-tahun">
+  <caption>Status laporan per tahun</caption>
+  <thead><tr><th scope="col">Tahun</th><th scope="col">Status isi</th><th scope="col">Versi draf</th><th scope="col">Versi terbit</th><th scope="col">Diperbarui</th><th scope="col">Pemeriksaan</th><th scope="col">Aksi</th></tr></thead>
+  <tbody>
+    {%- for b in baris %}
+    <tr>
+      <td>{{ b.tahun }}</td>
+      <td>{{ b.status_draf }}</td>
+      <td>{{ b.versi }}</td>
+      <td>{{ b.versi_terbit or 'belum terbit' }}</td>
+      <td>{{ b.diperbarui_pada|waktu_wib }} oleh {{ b.diperbarui_oleh }}</td>
+      <td><a href="{{ url_for('admin.laporan_validasi', tahun=b.tahun) }}">{{ 'Lulus' if b.boleh_terbit else b.jumlah_peringatan ~ ' peringatan' }}</a></td>
+      <td>
+        {%- if b.status_draf == 'terisi' %}
+        <a href="{{ url_for('admin.triwulan', tahun=b.tahun) }}">Perbarui triwulan</a> |
+        <a href="{{ url_for('admin.narasi', tahun=b.tahun) }}">Narasi</a> |
+        {%- endif %}
+        <a href="{{ url_for('admin.json_editor', tahun=b.tahun) }}">JSON</a> |
+        <a href="{{ url_for('admin.pratinjau', tahun=b.tahun) }}">Pratinjau</a> |
+        <a href="{{ url_for('admin.riwayat', tahun=b.tahun) }}">Riwayat</a>
+        {%- if pengguna_aktif().peran == 'admin' and not b.sudah_terbit %}
+        <form method="post" action="{{ url_for('admin.terbitkan', tahun=b.tahun) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="versi" value="{{ b.versi }}">
+          <button type="submit"{% if not b.boleh_terbit %} disabled{% endif %}>Terbitkan versi {{ b.versi }}</button>
+        </form>
+        {%- endif %}
+      </td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- if pengguna_aktif().peran == 'admin' %}
+<h2>Tambah Tahun</h2>
+<form method="post" action="{{ url_for('admin.tahun_baru') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <p><label for="tahun">Tahun</label> <input id="tahun" name="tahun" inputmode="numeric" pattern="20[0-9]{2}" required> <button type="submit">Tambah</button></p>
+</form>
+{%- endif %}
+{% endblock %}

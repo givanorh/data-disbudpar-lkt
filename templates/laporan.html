@@ -1,0 +1,363 @@
+{% extends "dasar.html" %}
+{#- Susunan bagian mengikuti docs/PANDUAN-KONTEN.md. Id, atribut data-*, dan struktur figure/table
+    adalah kontrak dengan assets/js/site.js (lihat AGENTS.md bagian 3). -#}
+{% set tahun = d.tahun %}
+{% set ns = namespace(bab=0, t=0) %}
+{% macro nomor(bab) %}{% set ns.t = ns.t + 1 %}Tabel {{ bab }}.{{ ns.t }}{% endmacro %}
+{% macro tw_atau(nilai) %}{{ nilai if nilai not in (None, '') else '-' }}{% endmacro %}
+{% macro catatan_ref(daftar) %}{% for c in daftar %}{% if loop.first %} ({% endif %}catatan <a href="#{{ c }}">{{ c }}</a>{% if not loop.last %}, {% else %}){% endif %}{% endfor %}{% endmacro %}
+
+{% block judul %}Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun {{ tahun }}{% endblock %}
+{% block meta %}<meta name="description" content="Capaian kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun {{ tahun }} hingga {{ h.token.posisi_tw or 'akhir tahun' }}: kunjungan wisatawan, pelestarian budaya, akuntabilitas kinerja, dan realisasi anggaran.">{% endblock %}
+{% block atribut_body %}data-tahun="{{ tahun }}" data-sumber-data="{{ sumber_data }}"{% if pratinjau %} data-pratinjau="ya"{% endif %}{% endblock %}
+
+{% block isi %}
+<main>
+<article id="laporan-{{ tahun }}">
+
+<header>
+  {%- if pratinjau %}
+  <p role="status" id="pemberitahuan-pratinjau">Pratinjau draf versi {{ meta.versi }}. Halaman ini belum terbit.</p>
+  {%- endif %}
+  <h1>Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun {{ tahun }}</h1>
+  <p>Posisi data: {{ d.posisi_data }}.</p>
+</header>
+
+<section id="pengantar">
+  {{ n('pengantar') }}
+</section>
+
+<section id="ringkasan">
+  <h2>1. Ringkasan Kinerja</h2>
+  <ul id="angka-utama" data-komponen="kartu-angka">
+    {%- for c in h.kartu %}
+    <li data-metrik="{{ c.metrik }}" data-nilai="{{ c.nilai }}"><strong>{{ c.judul }}</strong> {{ c.teks }}</li>
+    {%- endfor %}
+  </ul>
+  {{ n('ringkasan') }}
+</section>
+
+{% set ns.t = 0 %}
+<section id="kerangka">
+  <h2>2. Kerangka Kinerja {{ tahun }}</h2>
+
+  <section id="kerangka-tujuan">
+    <h3>2.1 Tujuan dan Sasaran</h3>
+    {{ n('kerangka-tujuan') }}
+  </section>
+
+  <section id="kerangka-iku">
+    <h3>2.2 Indikator Kinerja Utama dan Target</h3>
+    {{ n('kerangka-iku') }}
+    <table id="tabel-iku" data-sumber="iku">
+      <caption>{{ nomor(2) }} Indikator Kinerja Utama Disbudpar Kabupaten Langkat Tahun {{ tahun }}</caption>
+      <thead>
+        <tr><th scope="col">Sasaran Strategis</th><th scope="col">Indikator Kinerja</th><th scope="col">Realisasi {{ tahun - 1 }}</th><th scope="col">Target PK {{ tahun }}</th><th scope="col">Target Renstra {{ tahun }}</th></tr>
+      </thead>
+      <tbody>
+        {%- set ns2 = namespace(sebelum=None) %}
+        {%- for x in d.iku %}
+        <tr>
+          {%- if x.sasaran != ns2.sebelum %}
+          {%- set jumlah = d.iku|selectattr('sasaran', 'equalto', x.sasaran)|list|length %}
+          <td{% if jumlah > 1 %} rowspan="{{ jumlah }}"{% endif %}>{{ x.sasaran }}</td>
+          {%- endif %}
+          {%- set ns2.sebelum = x.sasaran %}
+          <td>{{ x.indikator }}</td><td>{{ x.tampil.realisasi_sebelumnya }}</td><td>{{ x.tampil.target_pk }}</td><td>{{ x.tampil.target_renstra }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {{ n('kerangka-iku-penutup') }}
+  </section>
+
+  <section id="kerangka-cascading">
+    <h3>2.3 Pembagian Tanggung Jawab</h3>
+    {{ n('kerangka-cascading') }}
+    <table id="tabel-cascading">
+      <caption>{{ nomor(2) }} Penanggung Jawab Sasaran Strategis</caption>
+      <thead><tr><th scope="col">Sasaran Strategis</th><th scope="col">Unit Pengampu</th><th scope="col">Program</th></tr></thead>
+      <tbody>
+        {%- for x in d.kerangka.penanggung_jawab %}
+        <tr><td>{{ x.sasaran }}</td><td>{{ x.unit }}</td><td>{{ x.program }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </section>
+</section>
+
+{% set ns.t = 0 %}
+<section id="capaian-iku">
+  <h2>3. Capaian Indikator Kinerja Utama</h2>
+
+  {%- set k = ik.kunjungan %}
+  <section id="iku-kunjungan">
+    <h3>3.1 Pertumbuhan Kunjungan Wisatawan</h3>
+    {{ n('iku-kunjungan') }}
+
+    <figure id="grafik-kunjungan" data-grafik="batang" data-sumber="{{ sumber_data }}" data-jalur="iku[id=kunjungan].triwulan" data-sumbu-x="tw" data-sumbu-y="kunjungan" data-sumbu-y2="pertumbuhan_pct">
+      <table>
+        <caption>{{ nomor(3) }} Kunjungan Wisatawan per Triwulan Tahun {{ tahun }}</caption>
+        <thead><tr><th scope="col">Triwulan</th><th scope="col">Jumlah Kunjungan (orang)</th><th scope="col">Pertumbuhan</th></tr></thead>
+        <tbody>
+          {%- for x in k.triwulan %}
+          <tr><td>{{ x.tw|triwulan }}</td><td>{{ x.kunjungan|angka if x.kunjungan is not none else 'Belum tersedia' }}</td><td>{{ x.pertumbuhan_pct|persen if x.pertumbuhan_pct is not none else 'Belum tersedia' }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        {%- if h.kunjungan %}
+        <tfoot><tr><th scope="row">Jumlah {{ h.kunjungan.periode|replace(' sampai ', '-')|replace('TW I-TW ', 'TW I-') }}</th><td>{{ h.kunjungan.kumulatif|angka }}</td><td></td></tr></tfoot>
+        {%- endif %}
+      </table>
+      <figcaption>Sumber: Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }}. Rumus pertumbuhan per triwulan dijelaskan pada catatan <a href="#M1">M1</a>.</figcaption>
+    </figure>
+
+    {%- if h.kunjungan and h.kunjungan.kebutuhan %}
+    {{ n('iku-kunjungan-analisis') }}
+    <table id="tabel-kebutuhan-tw4" data-sumber="turunan.kunjungan.kebutuhan">
+      <caption>{{ nomor(3) }} Kebutuhan Kunjungan Triwulan IV untuk Mencapai Target</caption>
+      <thead><tr><th scope="col">Skenario Target</th><th scope="col">Perhitungan Jumlah Kunjungan {{ tahun }}</th><th scope="col">Target Jumlah</th><th scope="col">Kebutuhan TW IV (target dikurangi {{ h.kunjungan.kumulatif|angka }})</th></tr></thead>
+      <tbody>
+        {%- for s in h.kunjungan.kebutuhan %}
+        <tr><td>{{ s.skenario }}</td><td>{{ s.rumus }}</td><td>{{ s.target|angka }}</td><td>{{ s.kebutuhan|angka }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {{ n('iku-kunjungan-penutup') }}
+    {%- endif %}
+  </section>
+
+  {%- set c = h.cagar_budaya %}
+  <section id="iku-cagar-budaya">
+    <h3>3.2 Peningkatan Cagar Budaya yang Ditetapkan</h3>
+    {{ n('iku-cagar-budaya') }}
+    <figure id="grafik-cagar-budaya" data-grafik="progres" data-sumber="{{ sumber_data }}" data-jalur="iku[id=cagar_budaya]" data-nilai="{{ c.ditetapkan }}" data-target="{{ c.target }}">
+      <table>
+        <caption>{{ nomor(3) }} Progres Penetapan Cagar Budaya</caption>
+        <thead><tr><th scope="col">Uraian</th><th scope="col">Jumlah Objek</th><th scope="col">Persentase terhadap {{ c.basis|angka }} ODCB</th></tr></thead>
+        <tbody>
+          <tr><td>Ditetapkan hingga {{ tahun - 1 if d.posisi_tw < 4 else tahun }} (posisi {{ h.token.posisi_tw }} {{ tahun }})</td><td>{{ c.ditetapkan|angka }}</td><td>{{ c.persen|persen }}</td></tr>
+          {%- if c.calon and d.posisi_tw < 4 %}
+          <tr><td>Calon penetapan TW IV</td><td>{{ c.calon|angka }}</td><td>{{ c.calon_persen|persen }}</td></tr>
+          {%- endif %}
+          <tr><td>Target {{ tahun }}</td><td>{{ c.target|angka }}</td><td>{{ c.target_pct|persen }} (lihat catatan <a href="#M3">M3</a>)</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Sumber: Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }} dan Monev Disbudpar {{ tahun }}.</figcaption>
+    </figure>
+    {%- if d.cagar_budaya_ditetapkan %}
+    <details id="daftar-cagar-budaya" data-sumber="cagar_budaya_ditetapkan">
+      <summary>Daftar {{ d.cagar_budaya_ditetapkan|length }} cagar budaya yang telah ditetapkan</summary>
+      <ol>
+        {%- for x in d.cagar_budaya_ditetapkan %}
+        <li>{{ x }}</li>
+        {%- endfor %}
+      </ol>
+    </details>
+    {%- endif %}
+  </section>
+
+  {%- set o = ik.opk %}
+  <section id="iku-opk">
+    <h3>3.3 Peningkatan Objek Pemajuan Kebudayaan yang Dilestarikan</h3>
+    {{ n('iku-opk') }}
+    <figure id="grafik-opk" data-grafik="garis-kumulatif" data-sumber="{{ sumber_data }}" data-jalur="iku[id=opk].triwulan" data-sumbu-x="tw" data-sumbu-y="objek_kumulatif">
+      <table>
+        <caption>{{ nomor(3) }} Realisasi OPK Kumulatif per Triwulan</caption>
+        <thead><tr><th scope="col">Triwulan</th><th scope="col">OPK Kumulatif</th><th scope="col">Persentase terhadap {{ o.basis_jumlah|angka }} Objek</th></tr></thead>
+        <tbody>
+          {%- for x in o.triwulan %}
+          <tr><td>{{ x.tw|triwulan }}</td><td>{{ x.objek_kumulatif|angka if x.objek_kumulatif is not none else 'Belum tersedia' }}</td><td>{{ x.pct|persen if x.pct is not none else 'Belum tersedia' }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <figcaption>Sumber: Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }} dan Monev Disbudpar {{ tahun }}.</figcaption>
+    </figure>
+    {{ n('iku-opk-penutup') }}
+  </section>
+
+  {%- set a = h.akip %}
+  <section id="iku-akip">
+    <h3>3.4 Nilai Evaluasi Implementasi AKIP</h3>
+    {{ n('iku-akip') }}
+    <figure id="grafik-akip" data-grafik="batang-bertumpuk" data-sumber="{{ sumber_data }}" data-jalur="iku[id=akip].komponen" data-sumbu-x="komponen" data-sumbu-y="nilai_{{ tahun }}" data-pembanding="bobot">
+      <table>
+        <caption>{{ nomor(3) }} Nilai Komponen Evaluasi AKIP</caption>
+        <thead><tr><th scope="col">Komponen</th><th scope="col">Bobot</th><th scope="col">Nilai</th><th scope="col">Nilai terhadap Bobot</th></tr></thead>
+        <tbody>
+          {%- for x in a.komponen %}
+          <tr><td>{{ x.komponen }}</td><td>{{ x.bobot }}</td><td>{{ x.nilai_tampil|angka(2) }}</td><td>{{ x.rasio|persen(1, false) }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Nilai Hasil Evaluasi</th><td>100</td><td>{{ a.skor|angka(2) }}</td><td>Predikat {{ a.predikat }}</td></tr></tfoot>
+      </table>
+      <figcaption>Sumber: LHE AKIP {{ tahun }} Inspektorat Kabupaten Langkat sebagaimana dikutip dalam Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }}.</figcaption>
+    </figure>
+    {{ n('iku-akip-penutup') }}
+  </section>
+</section>
+
+{% set ns.t = 0 %}
+<section id="kinerja-bidang">
+  <h2>4. Capaian Kinerja Bidang</h2>
+  {%- for b in d.kinerja_bidang %}
+
+  <section id="{{ b.id }}">
+    <h3>4.{{ loop.index }} {{ b.bidang }}</h3>
+    {{ n(b.id) }}
+    {%- set tabel_id = 'tabel-' ~ b.id %}
+    {%- if b.grafik %}
+    <figure id="{{ b.grafik.id }}" data-grafik="{{ b.grafik.jenis }}" data-sumber="{{ sumber_data }}" data-jalur="{{ b.grafik.jalur }}" data-target="{{ b.grafik.target }}">
+    {%- endif %}
+      <table{% if not b.grafik %} id="{{ tabel_id }}"{% endif %}>
+        <caption>{{ nomor(4) }} Capaian {{ b.bidang }}</caption>
+        <thead><tr><th scope="col">Indikator</th><th scope="col">Target</th><th scope="col">TW I</th><th scope="col">TW II</th><th scope="col">TW III</th><th scope="col">TW IV</th><th scope="col">Keterangan</th></tr></thead>
+        <tbody>
+          {%- for x in b.indikator %}
+          <tr><td>{{ x.indikator }}</td><td>{{ x.target }}</td><td>{{ tw_atau(x.tw1) }}</td><td>{{ tw_atau(x.tw2) }}</td><td>{{ tw_atau(x.tw3) }}</td><td>{{ tw_atau(x.tw4) }}</td><td>{{ x.keterangan or '' }}{{ catatan_ref(b.catatan or []) if loop.last }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    {%- if b.grafik %}
+      <figcaption>Sumber: Monev Disbudpar {{ tahun }} dan Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }}.</figcaption>
+    </figure>
+    {%- endif %}
+    {%- if b.pelaku_ekraf_tervalidasi %}
+    {%- set ek = b.pelaku_ekraf_tervalidasi %}
+    <table id="tabel-ekraf-subsektor" data-sumber="kinerja_bidang[{{ loop.index0 }}].pelaku_ekraf_tervalidasi.per_subsektor" data-grafik="donat">
+      <caption>{{ nomor(4) }} Pelaku Ekonomi Kreatif Tervalidasi di {{ ek.wilayah }} menurut Subsektor</caption>
+      <thead><tr><th scope="col">Subsektor</th><th scope="col">Jumlah Pelaku</th></tr></thead>
+      <tbody>
+        {%- for nama, jumlah in ek.per_subsektor.items() %}
+        <tr><td>{{ nama }}</td><td>{{ jumlah }}</td></tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot><tr><th scope="row">Jumlah</th><td>{{ ek.jumlah }}</td></tr></tfoot>
+    </table>
+    {%- endif %}
+    {{ n(b.id ~ '-penutup') }}
+  </section>
+  {%- endfor %}
+</section>
+
+{% set ns.t = 0 %}
+{% set ag = h.anggaran %}
+<section id="anggaran">
+  <h2>5. Realisasi Anggaran</h2>
+
+  <section id="anggaran-program">
+    <h3>5.1 Realisasi per Program</h3>
+    {{ n('anggaran-program') }}
+    <figure id="grafik-anggaran" data-grafik="batang-horizontal" data-sumber="{{ sumber_data }}" data-jalur="anggaran.program" data-sumbu-x="program" data-sumbu-y="realisasi" data-pembanding="pagu">
+      <table>
+        <caption>{{ nomor(5) }} Pagu dan Realisasi Anggaran per Program Tahun {{ tahun }}</caption>
+        <thead><tr><th scope="col">Program</th><th scope="col">Pagu (Rp)</th><th scope="col">Realisasi (Rp)</th><th scope="col">Persentase</th></tr></thead>
+        <tbody>
+          {%- for p in ag.program %}
+          <tr><td>{{ p.program|replace('Program ', '', 1) }}</td><td>{{ p.pagu|angka if p.pagu else '-' }}</td><td>{{ p.realisasi|angka if p.pagu else '-' }}</td><td>{{ p.persen|persen if p.persen is not none else '-' }}{{ catatan_ref(p.catatan or []) }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Jumlah</th><td>{{ ag.pagu|angka }}</td><td>{{ ag.realisasi|angka }}</td><td>{{ ag.persen|persen }}{{ catatan_ref(d.anggaran.catatan_total or []) }}</td></tr></tfoot>
+      </table>
+      <figcaption>Sumber: Bahan Paparan Evaluasi SAKIP {{ tahun }} {{ h.token.posisi_tw }}; pagu program sesuai PK Kepala Dinas {{ tahun }}.</figcaption>
+    </figure>
+    {{ n('anggaran-program-penutup') }}
+  </section>
+
+  <section id="anggaran-kegiatan">
+    <h3>5.2 Kegiatan Utama dalam Rencana Aksi</h3>
+    <table id="tabel-rencana-aksi" data-sumber="rencana_aksi_kegiatan">
+      <caption>{{ nomor(5) }} Kegiatan Utama Rencana Aksi {{ tahun }} dan Progresnya</caption>
+      <thead><tr><th scope="col">Unit</th><th scope="col">Kegiatan</th><th scope="col">Target</th><th scope="col">Anggaran (Rp)</th><th scope="col">Realisasi (Rp)</th><th scope="col">Progres hingga {{ h.token.posisi_tw }}</th></tr></thead>
+      <tbody>
+        {%- for x in d.rencana_aksi_kegiatan %}
+        <tr><td>{{ x.unit }}</td><td>{{ x.kegiatan }}</td><td>{{ x.target }}</td><td>{{ x.anggaran|angka if x.anggaran else '-' }}</td><td>{{ x.realisasi|angka if x.realisasi else '-' }}</td><td>{{ x.progres }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </section>
+</section>
+
+{% set ns.t = 0 %}
+<section id="lhe">
+  <h2>6. Tindak Lanjut Rekomendasi LHE AKIP</h2>
+  {{ n('lhe') }}
+  <table id="tabel-lhe-{{ d.tindak_lanjut_lhe.tahun_rekomendasi }}" data-sumber="tindak_lanjut_lhe">
+    <caption>{{ nomor(6) }} Rekomendasi LHE AKIP {{ d.tindak_lanjut_lhe.tahun_rekomendasi }} dan Status Tindak Lanjut</caption>
+    <thead><tr><th scope="col">No.</th><th scope="col">Rekomendasi</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      {%- for r in d.tindak_lanjut_lhe.rekomendasi %}
+      <tr><td>{{ loop.index }}</td><td>{{ r.teks }}</td><td>{{ r.status }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section id="kendala">
+  <h2>7. Kendala dan Strategi</h2>
+  {%- for x in d.kendala_dan_strategi %}
+  <section id="{{ x.id }}">
+    <h3>7.{{ loop.index }} {{ x.judul }}</h3>
+    {{ blok(x.narasi) }}
+  </section>
+  {%- endfor %}
+</section>
+
+<section id="prestasi">
+  <h2>8. Prestasi dan Penghargaan</h2>
+  {{ n('prestasi') }}
+  <ul id="daftar-prestasi" data-sumber="prestasi">
+    {%- for x in d.prestasi %}
+    <li>{{ x.prestasi }}{% if x.tahun %} ({{ x.tahun }}){% endif %}.</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="agenda-tw4">
+  <h2>9. {{ d.judul_agenda or 'Agenda' }}</h2>
+  {{ n('agenda') }}
+  <ol id="daftar-agenda" data-komponen="daftar-periksa">
+    {%- for x in d.agenda %}
+    <li>{{ teks(x) }}</li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section id="metodologi">
+  <h2>10. Catatan Metodologi dan Sumber Data</h2>
+  <section id="metodologi-status">
+    <h3>10.1 Status Data</h3>
+    {{ n('metodologi-status') }}
+  </section>
+  <section id="metodologi-catatan">
+    <h3>10.2 Catatan Perhitungan</h3>
+    <dl id="catatan-metodologi" data-sumber="catatan_metodologi">
+      {%- for kode, c in d.catatan_metodologi.items() %}
+      <dt id="{{ kode }}">{{ kode }}. {{ c.judul }}</dt>
+      <dd>{{ teks(c.isi) }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+  <section id="metodologi-sumber">
+    <h3>10.3 Dokumen Sumber Utama</h3>
+    <ul>
+      {%- for x in d.sumber_utama %}
+      <li>{{ x }}</li>
+      {%- endfor %}
+    </ul>
+    <p>Daftar lengkap berkas yang dibaca tersedia pada dokumen <code>docs/SUMBER-DATA.md</code> di repositori. Data dalam format JSON tersedia pada <a href="{{ url_for('publik.data_json', tahun=tahun) }}">/data/{{ tahun }}.json</a>.</p>
+  </section>
+</section>
+
+<section id="istilah">
+  <h2>11. Daftar Istilah</h2>
+  <dl>
+    {%- for x in d.istilah %}
+    <dt>{{ x.istilah }}</dt><dd>{{ x.definisi }}</dd>
+    {%- endfor %}
+  </dl>
+</section>
+
+</article>
+</main>
+{% endblock %}
+{% block kaki %}<p>Konten disusun dari dokumen SAKIP {{ tahun }}. {% if pratinjau %}Draf diperbarui: {{ meta.diperbarui_pada|tanggal_wib }}.{% else %}Pembaruan terakhir: {{ meta.diterbitkan_pada|tanggal_wib }}.{% endif %}</p>{% endblock %}

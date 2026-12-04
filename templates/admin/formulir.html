@@ -1,0 +1,31 @@
+{% extends "admin/dasar.html" %}
+{% block judul %}{{ 'Perbarui Triwulan' if jenis == 'triwulan' else 'Narasi' }} {{ tahun }}{% endblock %}
+{% block isi %}
+<h1>{{ 'Perbarui Data Triwulan' if jenis == 'triwulan' else 'Sunting Narasi' }} Tahun {{ tahun }}</h1>
+{%- if jenis == 'triwulan' %}
+<p>Kosongkan isian untuk data yang belum tersedia. Bilangan bulat boleh memakai titik ribuan (54.010); desimal memakai koma (6,87). Angka turunan seperti jumlah kumulatif dan persentase anggaran dihitung otomatis.</p>
+{%- else %}
+<p>Narasi memakai Markdown. Angka turunan ditulis sebagai token, misalnya <code>[[kunjungan_kumulatif]]</code>; daftar token tersedia di halaman pemeriksaan.</p>
+{%- endif %}
+{%- if galat %}
+<div role="alert"><p>Perubahan belum disimpan:</p><ul>{% for g in galat %}<li>{{ g }}</li>{% endfor %}</ul></div>
+{%- endif %}
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="versi" value="{{ versi }}">
+  {%- for g in grup %}
+  <fieldset>
+    <legend>{{ g.judul }}</legend>
+    {%- for i in g.isian %}
+    <p><label for="f-{{ i.jalur }}">{{ i.label }}</label><br>
+    {%- if i.jenis in ('panjang', 'daftar') %}
+    <textarea id="f-{{ i.jalur }}" name="{{ i.jalur }}" rows="{{ 10 if i.jenis == 'daftar' else 6 }}" cols="100">{{ i.tampil }}</textarea>
+    {%- else %}
+    <input id="f-{{ i.jalur }}" name="{{ i.jalur }}" value="{{ i.tampil }}"{% if i.jenis in ('bulat', 'desimal') %} inputmode="decimal"{% endif %} size="{{ 60 if i.jenis == 'teks' else 16 }}">
+    {%- endif %}</p>
+    {%- endfor %}
+  </fieldset>
+  {%- endfor %}
+  <p><button type="submit">Simpan draf</button> <a href="{{ url_for('admin.dasbor') }}">Batal</a></p>
+</form>
+{% endblock %}

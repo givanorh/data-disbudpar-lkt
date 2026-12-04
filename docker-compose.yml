@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      KINERJA_DB: /data/kinerja.db
+      KINERJA_DI_BALIK_PROXY: "1"
+    volumes:
+      - kinerja-data:/data
+    ports:
+      - "127.0.0.1:${KINERJA_PORT:-8080}:8000"
+
+volumes:
+  kinerja-data:

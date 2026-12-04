@@ -1,0 +1,17 @@
+{% extends "dasar.html" %}
+{% block judul %}Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun {{ tahun }}{% endblock %}
+{% block atribut_body %}data-tahun="{{ tahun }}" data-status="belum-diisi"{% endblock %}
+{% block isi %}
+<main>
+<article id="laporan-{{ tahun }}">
+  <header>
+    {%- if pratinjau %}
+    <p role="status" id="pemberitahuan-pratinjau">Pratinjau draf: dokumen tahun ini masih berstatus belum diisi.</p>
+    {%- endif %}
+    <h1>Kinerja Dinas Kebudayaan dan Pariwisata Kabupaten Langkat Tahun {{ tahun }}</h1>
+    <p>Status: halaman disiapkan, data belum ditambahkan.</p>
+  </header>
+  <p>Halaman ini disiapkan untuk menyajikan capaian kinerja Dinas Kebudayaan dan Pariwisata (Disbudpar) Kabupaten Langkat Tahun {{ tahun }} dengan susunan yang sama dengan laporan tahun yang telah terisi. Data akan ditambahkan setelah Laporan Akuntabilitas Kinerja Instansi Pemerintah (LAKIP) Tahun {{ tahun }} diverifikasi.</p>
+</article>
+</main>
+{% endblock %}
