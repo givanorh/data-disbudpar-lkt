@@ -28,7 +28,7 @@
 </section>
 
 <section id="ringkasan">
-  <h2>1. Ringkasan Kinerja</h2>
+  <h2>A. Ringkasan Kinerja</h2>
   <ul id="angka-utama" data-komponen="kartu-angka">
     {%- for c in h.kartu %}
     <li data-metrik="{{ c.metrik }}" data-nilai="{{ c.nilai }}"><strong>{{ c.judul }}</strong> {{ c.teks }}</li>
@@ -39,15 +39,15 @@
 
 {% set ns.t = 0 %}
 <section id="kerangka">
-  <h2>2. Kerangka Kinerja {{ tahun }}</h2>
+  <h2>B. Kerangka Kinerja {{ tahun }}</h2>
 
   <section id="kerangka-tujuan">
-    <h3>2.1 Tujuan dan Sasaran</h3>
+    <h3>B.a. Tujuan dan Sasaran</h3>
     {{ n('kerangka-tujuan') }}
   </section>
 
   <section id="kerangka-iku">
-    <h3>2.2 Indikator Kinerja Utama dan Target</h3>
+    <h3>B.b. Indikator Kinerja Utama dan Target</h3>
     {{ n('kerangka-iku') }}
     <table id="tabel-iku" data-sumber="iku">
       <caption>{{ nomor(2) }} Indikator Kinerja Utama Disbudpar Kabupaten Langkat Tahun {{ tahun }}</caption>
@@ -72,7 +72,7 @@
   </section>
 
   <section id="kerangka-cascading">
-    <h3>2.3 Pembagian Tanggung Jawab</h3>
+    <h3>B.c. Pembagian Tanggung Jawab</h3>
     {{ n('kerangka-cascading') }}
     <table id="tabel-cascading">
       <caption>{{ nomor(2) }} Penanggung Jawab Sasaran Strategis</caption>
@@ -88,11 +88,11 @@
 
 {% set ns.t = 0 %}
 <section id="capaian-iku">
-  <h2>3. Capaian Indikator Kinerja Utama</h2>
+  <h2>C. Capaian Indikator Kinerja Utama</h2>
 
   {%- set k = ik.kunjungan %}
   <section id="iku-kunjungan">
-    <h3>3.1 Pertumbuhan Kunjungan Wisatawan</h3>
+    <h3>C.a. Pertumbuhan Kunjungan Wisatawan</h3>
     {{ n('iku-kunjungan') }}
 
     <figure id="grafik-kunjungan" data-grafik="batang" data-sumber="{{ sumber_data }}" data-jalur="iku[id=kunjungan].triwulan" data-sumbu-x="tw" data-sumbu-y="kunjungan" data-sumbu-y2="pertumbuhan_pct">
@@ -128,7 +128,7 @@
 
   {%- set c = h.cagar_budaya %}
   <section id="iku-cagar-budaya">
-    <h3>3.2 Peningkatan Cagar Budaya yang Ditetapkan</h3>
+    <h3>C.b. Peningkatan Cagar Budaya yang Ditetapkan</h3>
     {{ n('iku-cagar-budaya') }}
     <figure id="grafik-cagar-budaya" data-grafik="progres" data-sumber="{{ sumber_data }}" data-jalur="iku[id=cagar_budaya]" data-nilai="{{ c.ditetapkan }}" data-target="{{ c.target }}">
       <table>
@@ -158,7 +158,7 @@
 
   {%- set o = ik.opk %}
   <section id="iku-opk">
-    <h3>3.3 Peningkatan Objek Pemajuan Kebudayaan yang Dilestarikan</h3>
+    <h3>C.c. Peningkatan Objek Pemajuan Kebudayaan yang Dilestarikan</h3>
     {{ n('iku-opk') }}
     <figure id="grafik-opk" data-grafik="garis-kumulatif" data-sumber="{{ sumber_data }}" data-jalur="iku[id=opk].triwulan" data-sumbu-x="tw" data-sumbu-y="objek_kumulatif">
       <table>
@@ -177,7 +177,7 @@
 
   {%- set a = h.akip %}
   <section id="iku-akip">
-    <h3>3.4 Nilai Evaluasi Implementasi AKIP</h3>
+    <h3>C.d. Nilai Evaluasi Implementasi AKIP</h3>
     {{ n('iku-akip') }}
     <figure id="grafik-akip" data-grafik="batang-bertumpuk" data-sumber="{{ sumber_data }}" data-jalur="iku[id=akip].komponen" data-sumbu-x="komponen" data-sumbu-y="nilai_{{ tahun }}" data-pembanding="bobot">
       <table>
@@ -198,7 +198,7 @@
 
 {% set ns.t = 0 %}
 <section id="kinerja-bidang">
-  <h2>4. Capaian Kinerja Bidang</h2>
+  <h2>D. Capaian Kinerja Bidang</h2>
   {%- for b in d.kinerja_bidang %}
 
   <section id="{{ b.id }}">
@@ -242,10 +242,10 @@
 {% set ns.t = 0 %}
 {% set ag = h.anggaran %}
 <section id="anggaran">
-  <h2>5. Realisasi Anggaran</h2>
+  <h2>E. Realisasi Anggaran</h2>
 
   <section id="anggaran-program">
-    <h3>5.1 Realisasi per Program</h3>
+    <h3>E.a. Realisasi per Program</h3>
     {{ n('anggaran-program') }}
     <figure id="grafik-anggaran" data-grafik="batang-horizontal" data-sumber="{{ sumber_data }}" data-jalur="anggaran.program" data-sumbu-x="program" data-sumbu-y="realisasi" data-pembanding="pagu">
       <table>
@@ -264,7 +264,7 @@
   </section>
 
   <section id="anggaran-kegiatan">
-    <h3>5.2 Kegiatan Utama dalam Rencana Aksi</h3>
+    <h3>E.b. Kegiatan Utama dalam Rencana Aksi</h3>
     <table id="tabel-rencana-aksi" data-sumber="rencana_aksi_kegiatan">
       <caption>{{ nomor(5) }} Kegiatan Utama Rencana Aksi {{ tahun }} dan Progresnya</caption>
       <thead><tr><th scope="col">Unit</th><th scope="col">Kegiatan</th><th scope="col">Target</th><th scope="col">Anggaran (Rp)</th><th scope="col">Realisasi (Rp)</th><th scope="col">Progres hingga {{ h.token.posisi_tw }}</th></tr></thead>
@@ -279,7 +279,7 @@
 
 {% set ns.t = 0 %}
 <section id="lhe">
-  <h2>6. Tindak Lanjut Rekomendasi LHE AKIP</h2>
+  <h2>F. Tindak Lanjut Rekomendasi LHE AKIP</h2>
   {{ n('lhe') }}
   <table id="tabel-lhe-{{ d.tindak_lanjut_lhe.tahun_rekomendasi }}" data-sumber="tindak_lanjut_lhe">
     <caption>{{ nomor(6) }} Rekomendasi LHE AKIP {{ d.tindak_lanjut_lhe.tahun_rekomendasi }} dan Status Tindak Lanjut</caption>
@@ -293,7 +293,7 @@
 </section>
 
 <section id="kendala">
-  <h2>7. Kendala dan Strategi</h2>
+  <h2>G. Kendala dan Strategi</h2>
   {%- for x in d.kendala_dan_strategi %}
   <section id="{{ x.id }}">
     <h3>7.{{ loop.index }} {{ x.judul }}</h3>
@@ -303,7 +303,7 @@
 </section>
 
 <section id="prestasi">
-  <h2>8. Prestasi dan Penghargaan</h2>
+  <h2>H. Prestasi dan Penghargaan</h2>
   {{ n('prestasi') }}
   <ul id="daftar-prestasi" data-sumber="prestasi">
     {%- for x in d.prestasi %}
@@ -313,7 +313,7 @@
 </section>
 
 <section id="agenda-tw4">
-  <h2>9. {{ d.judul_agenda or 'Agenda' }}</h2>
+  <h2>I. {{ d.judul_agenda or 'Agenda' }}</h2>
   {{ n('agenda') }}
   <ol id="daftar-agenda" data-komponen="daftar-periksa">
     {%- for x in d.agenda %}
@@ -323,13 +323,13 @@
 </section>
 
 <section id="metodologi">
-  <h2>10. Catatan Metodologi dan Sumber Data</h2>
+  <h2>J. Catatan Metodologi dan Sumber Data</h2>
   <section id="metodologi-status">
-    <h3>10.1 Status Data</h3>
+    <h3>J.a. Status Data</h3>
     {{ n('metodologi-status') }}
   </section>
   <section id="metodologi-catatan">
-    <h3>10.2 Catatan Perhitungan</h3>
+    <h3>J.b. Catatan Perhitungan</h3>
     <dl id="catatan-metodologi" data-sumber="catatan_metodologi">
       {%- for kode, c in d.catatan_metodologi.items() %}
       <dt id="{{ kode }}">{{ kode }}. {{ c.judul }}</dt>
@@ -338,7 +338,7 @@
     </dl>
   </section>
   <section id="metodologi-sumber">
-    <h3>10.3 Dokumen Sumber Utama</h3>
+    <h3>J.c. Dokumen Sumber Utama</h3>
     <ul>
       {%- for x in d.sumber_utama %}
       <li>{{ x }}</li>
@@ -349,7 +349,7 @@
 </section>
 
 <section id="istilah">
-  <h2>11. Daftar Istilah</h2>
+  <h2>K. Daftar Istilah</h2>
   <dl>
     {%- for x in d.istilah %}
     <dt>{{ x.istilah }}</dt><dd>{{ x.definisi }}</dd>

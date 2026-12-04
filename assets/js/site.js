@@ -9,7 +9,7 @@ function element(tag, text, className) {
 
 function prepareLayout() {
   const title = document.querySelector("main h1");
-  if (!title) return;
+  if (!title || title.closest(".portal-hero")) return;
   let cover = title.closest("header");
   if (!cover) {
     cover = element("div");
@@ -26,7 +26,7 @@ function prepareLayout() {
     const contents = element("details", null, "contents");
     const list = element("ol");
     for (const heading of headings) {
-      const link = element("a", heading.textContent.replace(/^\d+\.\s*/, ""));
+      const link = element("a", heading.textContent.replace(/^[A-Z]\.\s*/, ""));
       link.href = "#" + heading.parentElement.id;
       const item = element("li");
       item.append(link);
@@ -114,8 +114,26 @@ function renderChart(id, host, data) {
   const heading = text => chart.append(element("h4", text));
   const note = text => chart.append(element("p", text, "chart-note"));
   const indicator = key => data.iku.find(item => item.id === key);
-  const marketing = data.kinerja_bidang.find(item => item.informasi_per_tw);
-  switch (id) {
+  const marketing = data?.kinerja_bidang?.find(item => item.informasi_per_tw);
+  if (document.body.dataset.format === "tahunan") {
+    const table = host.querySelector("table");
+    const columns = {
+      "grafik-kunjungan-tahunan": 3, "grafik-kunjungan-destinasi": 3,
+      "grafik-kunjungan": 1, "grafik-budaya-rincian": 1,
+      "grafik-akip": 2, "grafik-anggaran": -1
+    };
+    if (!table || !(id in columns)) return;
+    const rows = Array.from(table.tBodies[0].rows, row => {
+      const cells = Array.from(row.cells);
+      const display = cells.at(columns[id]).textContent.trim();
+      const value = Number(display.replace(/\./g, "").replace(",", ".").replace("%", ""));
+      return { label: row.querySelector("th")?.textContent || cells[0].textContent, display, value };
+    });
+    const maximum = Math.max(0, ...rows.map(row => Number.isFinite(row.value) ? row.value : 0));
+    heading(table.caption.textContent);
+    if (id === "grafik-kunjungan-tahunan") trend(chart, rows.map(row => Number.isFinite(row.value) ? row.value : null), maximum);
+    for (const row of rows) bar(chart, row.label, row.value, maximum, row.display);
+  } else switch (id) {
     case "grafik-kunjungan": {
       heading("Kunjungan dan pertumbuhan per triwulan");
       const rows = indicator("kunjungan").triwulan;
@@ -216,6 +234,10 @@ function renderChart(id, host, data) {
 async function loadCharts() {
   const charts = document.querySelectorAll("[data-grafik]");
   if (!charts.length) return;
+  if (document.body.dataset.format === "tahunan") {
+    charts.forEach(host => renderChart(host.id, host, null));
+    return;
+  }
   const response = await fetch(document.body.dataset.sumberData);
   if (!response.ok) return;
   const data = await response.json();
@@ -235,6 +257,15 @@ const icons = {
 };
 
 function decorateReport() {
+  const brand = document.querySelector("#kepala-situs p a");
+  if (brand) {
+    const emblem = element("img", null, "langkat-emblem");
+    emblem.src = "/assets/img/lambang-langkat.png";
+    emblem.alt = "Lambang Kabupaten Langkat";
+    emblem.width = 36;
+    emblem.height = 36;
+    brand.prepend(emblem);
+  }
   const targets = document.querySelectorAll("[data-metrik], article section[id] > h2, article section[id] > h3");
   for (const target of targets) {
     const icon = icons[target.dataset.metrik || target.parentElement.id];
@@ -252,23 +283,26 @@ function decorateReport() {
     term.prepend(symbol);
   }
 
-  for (const [id, file, alt] of [
-    ["iku-kunjungan", "wisatawan", ""],
-    ["iku-cagar-budaya", "azizi", "Ilustrasi Masjid Azizi, Tanjung Pura"]
+  for (const [id, file, captionText] of [
+    ["iku-kunjungan", "wisatawan.svg", ""],
+    ["iku-cagar-budaya", "masjid-azizi.jpg", "Masjid Azizi, Tanjung Pura"],
+    ["bidang-pemasaran", "kerajinan-bukit-lawang.jpg", "Koleksi kerajinan Desa Perkebunan Bukit Lawang"],
+    ["bidang-kebudayaan", "pembinaan-penari.jpg", "Pembinaan penari Langkat untuk Festival Melayu Serumpun 2025"]
   ]) {
     const section = document.getElementById(id);
-    if (!section) continue;
+    if (!section || (document.body.dataset.format === "tahunan" && file !== "wisatawan.svg")) continue;
     const panel = element("figure", null, "topic-art");
     const art = element("img");
-    art.src = "/assets/img/" + file + ".svg";
-    art.alt = alt;
+    art.src = "/assets/img/" + file;
+    art.alt = "";
     art.loading = "lazy";
-    art.width = 640;
-    art.height = 248;
-    panel.append(art);
-    if (alt) {
-      const caption = element("figcaption", "Masjid Azizi · Tanjung Pura");
-      panel.append(caption);
+    if (captionText) {
+      panel.classList.add("topic-photo");
+      panel.append(art, element("figcaption", captionText));
+    } else {
+      art.width = 640;
+      art.height = 248;
+      panel.append(art);
     }
     section.querySelector("h3").after(panel);
   }
@@ -289,3 +323,25 @@ function decorateReport() {
 prepareLayout();
 decorateReport();
 loadCharts().catch(() => { /* Tabel HTML tersedia saat data gagal dimuat. */ });
+
+const jungle = document.querySelector(".jungle");
+if (jungle) {
+  const notes = {
+    people: "Wisatawan menyusuri jalur setapak di bawah kanopi hutan.",
+    orang: "Orang utan bergelayut di dahan, di atas jalur trekking.",
+    elephant: "Gajah berada di tepian sungai, di seberang jalur wisatawan."
+  };
+  const buttons = jungle.querySelectorAll("button[data-focus]");
+  function focusScene(id) {
+    jungle.dataset.selected = id;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.focus === id)));
+    document.getElementById("scene-note").textContent = notes[id] || "Pilih objek untuk melihatnya lebih dekat.";
+  }
+  for (const button of buttons) {
+    const id = button.dataset.focus;
+    const toggle = () => focusScene(jungle.dataset.selected === id ? "" : id);
+    button.addEventListener("click", toggle);
+    jungle.querySelector("#" + id).addEventListener("click", toggle);
+  }
+  jungle.addEventListener("keydown", event => { if (event.key === "Escape") focusScene(""); });
+}

@@ -51,3 +51,26 @@ main>.cover+p,#pengantar{color:var(--muted);font-size:1.05rem;margin:28px 0;max-
   @keyframes draw-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
 @media(prefers-reduced-motion:reduce){[data-komponen] li{transition:none}}
+
+#kepala-situs p a:has(.langkat-emblem)::before{display:none}
+.langkat-emblem{object-fit:contain;flex:none}
+.topic-photo img{aspect-ratio:16/9;object-fit:cover;object-position:center}
+#bidang-kebudayaan .topic-photo img{object-fit:contain;background:#18372a}
+#bidang-pemasaran .topic-photo,#bidang-kebudayaan .topic-photo{max-width:760px}
+
+/* Pucuk rebung di tepian halaman. */
+body{background-color:#f6f6e9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='66' viewBox='0 0 48 66'%3E%3Cpath d='M2 60 24 4l22 56-22-15z M10 53 24 19l14 34-14-15z M24 8v40m0-16-6 7m6-1 9 9' stroke='%232d7347' opacity='.13' fill='none'/%3E%3C/svg%3E")}
+main{background:#fbfbf2;border-inline:1px solid #dfdfc8;padding-inline:clamp(16px,2.5vw,42px);width:min(1500px,95%)}.portal-hero{display:grid;grid-template-columns: .92fr 1.3fr;align-items:center;gap:clamp(20px,3vw,54px);padding:clamp(24px,3vw,50px);background:#103f32;border-radius:25px;color:#fcf9e6;border-bottom:7px solid #ecc247}
+.portal-intro h1{font-size:clamp(36px,4.7vw,72px);line-height:.99;margin:0;max-width:14ch;text-wrap:balance}.portal-intro p{color:#e4efdb;line-height:1.65}.portal-intro nav,.scene-controls{display:flex;flex-wrap:wrap;gap:7px}.portal-intro nav a{color:white;border:1px solid #75927c;background:#214e3b}.portal-intro nav a:last-child,.portal-intro nav a:hover{background:#f1c64b;color:#173d31}.jungle{padding:0;margin:0;overflow:hidden;border:0;background:#fbf2c9;border-radius:17px}.jungle svg{display:block;width:100%;height:auto}.jungle figcaption{margin:0;padding:12px 16px;color:#174737}.jungle figcaption>span{display:block;font-weight:700;margin-bottom:5px}.scene-controls button{background:#fffdf1;color:#164634;border:1px solid #9eaa80;border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}.scene-controls button[aria-pressed=true]{background:#195b40;color:white}.jungle figcaption p{margin:6px 0 0;min-height:1.6em}.jungle svg :is(#people,#orang,#elephant){cursor:pointer}.jungle[data-selected=people] #people,.jungle[data-selected=orang] #orang,.jungle[data-selected=elephant] #elephant{filter:drop-shadow(0 0 5px #ffdb55) drop-shadow(0 0 2px white)}
+.portal-hero+p{max-width:none;columns:2;column-gap:32px;margin:24px 0}
+[data-komponen="kartu-angka"]{grid-auto-rows:1fr;align-items:stretch}[data-komponen="kartu-angka"] li{display:grid;grid-template-rows:auto minmax(2.35em,auto) 1fr;align-content:start;row-gap:8px;font-size:1rem;padding:clamp(15px,1.55vw,25px)}
+[data-komponen="kartu-angka"] li strong{font-size:clamp(24px,2vw,32px);margin:0;line-height:1.12;align-self:start}[data-metrik] .topic-icon{margin:0}
+#ringkasan{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}#ringkasan h2,#ringkasan ul{grid-column:1/-1;margin:0}#ringkasan>p{margin:4px 0;max-width:none}
+article .contents ol{list-style-type:upper-alpha}
+#grafik-akip .track{height:6px;overflow:visible;margin:10px 0}#grafik-akip .fill{position:relative;background:#45845e}#grafik-akip .fill::after{content:"";position:absolute;right:-5px;top:-4px;width:12px;height:12px;border-radius:50%;background:#e8bf43;border:1px solid #326743}
+#grafik-cagar-budaya .track{height:20px;position:relative}#grafik-cagar-budaya .track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--objects,30) - 2px),#fff calc(100% / var(--objects,30) - 2px) calc(100% / var(--objects,30)))}
+@media(prefers-reduced-motion:no-preference){.jungle svg{transition:transform .6s;transform-origin:center}.jungle[data-selected=people] svg{transform:scale(1.055);transform-origin:29% 70%}.jungle[data-selected=orang] svg{transform:scale(1.055);transform-origin:26% 25%}.jungle[data-selected=elephant] svg{transform:scale(1.055);transform-origin:75% 62%}.jungle figcaption{position:relative;background:#fbf2c9}.scene-controls button:hover{box-shadow:0 2px 6px #29472930}}
+@media(max-width:850px){.portal-hero{grid-template-columns:1fr}.portal-intro h1{max-width:21ch}.portal-hero+p{columns:1}#ringkasan{grid-template-columns:1fr}}
+
+
+#ringkasan>.scroll-table{grid-column:1/-1}
